@@ -136,3 +136,45 @@
         max-width: none;
     }
 }
+
+// Portada en dos columnas: texto y foto de la entrada del instituto
+.portada__rejilla {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: wa-espacio(5);
+    align-items: center;
+
+    @media #{$medio} and (min-width: $escritorio) {
+        grid-template-columns: 1.1fr 1fr;
+    }
+}
+
+.portada__foto {
+    margin: 0;
+
+    img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        // así se ven el cartel y la puerta del instituto
+        object-position: left center;
+        border-radius: $radio * 2;
+        border: 6px solid rgba($blanco, 0.12);
+        @include sombra(2);
+    }
+
+    figcaption {
+        margin-top: wa-espacio(1.5);
+        color: rgba($blanco, 0.85);
+        font: {
+            size: 0.95rem;
+            weight: 600;
+        }
+
+        i {
+            color: $celeste;
+            margin-right: wa-espacio(0.5);
+        }
+    }
+}
