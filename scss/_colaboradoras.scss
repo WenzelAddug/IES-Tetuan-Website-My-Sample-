@@ -39,11 +39,19 @@ $duracion-cinta: 60s;
     }
 
     &__empresa {
-        padding: wa-espacio(1.5) wa-espacio(3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 5.5rem;
+        padding: wa-espacio(1.5) wa-espacio(2.5);
         @include caja($blanco);
-        color: $azul;
-        font-weight: 700;
-        white-space: nowrap;
+
+        img {
+            height: 3.5rem;
+            width: auto;
+            max-width: 12rem;
+            object-fit: contain;
+        }
     }
 
     // Si el usuario pide menos movimiento, la cinta se queda quieta y baja de línea
