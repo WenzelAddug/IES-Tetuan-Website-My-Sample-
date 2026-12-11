@@ -1,0 +1,99 @@
+//// Tarjetas: noticias, familias profesionales y datos
+//// @group tarjetas
+//// @author Wenzel Addug
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    @include caja($blanco, 1px solid rgba($tinta, 0.08));
+    @include sombra(1);
+    overflow: hidden;
+    @include transicion(box-shadow);
+
+    &:hover {
+        @include sombra(2);
+    }
+
+    &__cuerpo {
+        padding: wa-espacio(3);
+        flex-grow: 1;
+    }
+
+    &__etiqueta {
+        display: inline-block;
+        margin-bottom: wa-espacio(1);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: $verde;
+    }
+
+    &__titulo {
+        margin: 0 0 wa-espacio(1.5);
+        font-size: 1.2rem;
+    }
+
+    &__fecha {
+        display: block;
+        font-size: 0.9rem;
+        color: $gris;
+        margin-bottom: wa-espacio(1);
+    }
+
+    &__pie {
+        padding: wa-espacio(2) wa-espacio(3);
+        border-top: 1px solid rgba($tinta, 0.08);
+        font-weight: 600;
+    }
+}
+
+// Franja de color arriba de cada tarjeta según la familia (@each sobre mapa)
+@each $familia, $color in $familias {
+    .familia-#{$familia} {
+        border-top: 6px solid $color;
+
+        .tarjeta__etiqueta,
+        .icono-familia {
+            color: $color;
+        }
+    }
+
+    .chip-#{$familia} {
+        background-color: wa-suave($color, 85%);
+        color: darken($color, 10%);
+    }
+}
+
+.icono-familia {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: wa-espacio(2);
+}
+
+// Chip pequeño con el nivel del ciclo
+[class^="chip-"] {
+    display: inline-block;
+    padding: 0.1rem wa-espacio(1);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+// Cifras del centro
+.cifra {
+    text-align: center;
+    padding: wa-espacio(3);
+
+    &__numero {
+        display: block;
+        @include letra-titulo(900);
+        font-size: 2.6rem;
+        color: $ocre;
+    }
+
+    &__texto {
+        font-weight: 600;
+    }
+}

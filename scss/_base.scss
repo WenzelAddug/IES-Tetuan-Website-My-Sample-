@@ -1,0 +1,93 @@
+//// Estilos para los elementos generales de HTML
+//// @group base
+//// @author Wenzel Addug
+
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: $papel;
+    color: $tinta;
+    font: {
+        family: $fuente-texto;
+        size: $tam-base;
+    }
+    line-height: 1.6;
+}
+
+// Tamaños de los títulos: @each con asignación múltiple sobre un mapa
+@each $titulo, $tam in $escala-titulos {
+    #{$titulo} {
+        @include letra-titulo;
+        margin: wa-espacio(4) 0 wa-espacio(2);
+        font-size: $tam * 0.8;
+        color: $tinta;
+
+        @media #{$medio} and (min-width: $tablet) {
+            font-size: $tam;
+        }
+    }
+}
+
+p {
+    margin: 0 0 wa-espacio(3);
+    max-width: 72ch;
+}
+
+a {
+    color: $verde;
+    text-decoration: underline;
+    text-decoration-color: rgba($verde, 0.35);
+    text-underline-offset: 3px;
+    @include transicion(color);
+
+    &:hover,
+    &:focus {
+        color: darken($verde, 8%);
+        text-decoration-color: $ocre;
+    }
+}
+
+// Foco visible para navegar con teclado
+:focus-visible {
+    outline: 3px solid $ocre;
+    outline-offset: 2px;
+}
+
+strong {
+    font-weight: 700;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba($tinta, 0.12);
+    margin: wa-espacio(6) 0;
+}
+
+address {
+    font-style: normal;
+}
+
+// Salto al contenido (accesibilidad)
+.saltar {
+    position: absolute;
+    left: wa-espacio(2);
+    top: -4rem;
+    padding: wa-espacio(1) wa-espacio(2);
+    @include caja($ocre);
+    color: $tinta;
+    font-weight: 700;
+    z-index: 10;
+
+    &:focus {
+        top: wa-espacio(2);
+    }
+}

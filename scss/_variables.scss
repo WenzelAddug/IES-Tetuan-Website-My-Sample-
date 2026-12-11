@@ -1,0 +1,113 @@
+//// Variables del framework: colores, tipografía, medidas y puntos de ruptura.
+//// Los colores están en HSL como vimos en la práctica de colores.
+//// @group variables
+//// @author Wenzel Addug
+
+// ---------------------------------------------------------------- Colores
+
+/// Verde institucional (color principal)
+/// @type Color
+$verde: hsl(162, 62%, 22%);
+
+/// Ocre (color de acento, para resaltar)
+/// @type Color
+$ocre: hsl(38, 88%, 52%);
+
+/// Tinta: color del texto
+/// @type Color
+$tinta: hsl(210, 28%, 16%);
+
+/// Papel: fondo general, un blanco roto cálido
+/// @type Color
+$papel: hsl(40, 33%, 97%);
+
+/// Gris para bordes y textos secundarios
+/// @type Color
+$gris: hsl(210, 10%, 46%);
+
+/// Blanco
+/// @type Color
+$blanco: hsl(0, 0%, 100%);
+
+/// Mapa con los colores de cada familia profesional.
+/// Lo recorro con @each para generar las clases .familia-*
+/// @type Map
+$familias: (
+    "administracion": hsl(213, 58%, 38%),
+    "informatica": $verde,
+    "turismo": hsl(14, 64%, 46%)
+);
+
+/// Mapa con los colores de los avisos (éxito, información, error...)
+/// @type Map
+$colores-aviso: (
+    "exito": hsl(145, 55%, 32%),
+    "info": hsl(205, 70%, 40%),
+    "atencion": hsl(38, 88%, 45%),
+    "error": hsl(355, 65%, 45%)
+);
+
+// ---------------------------------------------------------------- Tipografía
+
+/// Familias que pido a Google Fonts (se meten en la URL con interpolación)
+/// @type String
+$fuentes-google: "Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700";
+
+/// Fuente de los títulos
+/// @type List
+$fuente-titulos: ("Merriweather", Georgia, serif);
+
+/// Fuente del texto
+/// @type List
+$fuente-texto: ("Source Sans 3", "Segoe UI", Arial, sans-serif);
+
+/// Tamaño base del texto
+/// @type Number
+$tam-base: 1.0625rem;
+
+/// Escala de los títulos (asignación múltiple con @each en _base.scss)
+/// @type Map
+$escala-titulos: (h1: 2.6rem, h2: 1.9rem, h3: 1.35rem, h4: 1.1rem);
+
+// ---------------------------------------------------------------- Medidas
+
+/// Ancho máximo del contenedor
+/// @type Number
+$ancho-contenedor: 1180px;
+
+/// Unidad de espaciado: el resto de márgenes se calculan con wa-espacio()
+/// @type Number
+$espacio: 0.5rem;
+
+/// Redondeado de las esquinas
+/// @type Number
+$radio: 6px;
+
+/// Número de columnas del layout
+/// @type Number
+$columnas: 12;
+
+/// Separación entre columnas
+/// @type Number
+$hueco: 1.5rem;
+
+/// Punto de ruptura: móvil grande
+/// @type Number
+$movil: 480px;
+
+/// Punto de ruptura: tablet
+/// @type Number
+$tablet: 768px;
+
+/// Punto de ruptura: escritorio
+/// @type Number
+$escritorio: 1024px;
+
+/// Tipo de medio para las media queries (SASS II: variables dentro de @media)
+/// @type String
+$medio: screen;
+
+/// ¿Las tarjetas llevan sombra? (booleano que miro con @if)
+/// @type Bool
+$con-sombras: true;
+

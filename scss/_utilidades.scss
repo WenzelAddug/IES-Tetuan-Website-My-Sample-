@@ -1,0 +1,38 @@
+//// Clases de utilidad
+//// @group utilidades
+//// @author Wenzel Addug
+
+// Márgenes de 0 a 6 unidades, generados con @for (.mt-0 ... .mb-6)
+@for $i from 0 through 6 {
+    .mt-#{$i} {
+        margin-top: wa-espacio($i) !important;
+    }
+    .mb-#{$i} {
+        margin-bottom: wa-espacio($i) !important;
+    }
+}
+
+// Alineación del texto con @each sobre una lista
+@each $alineacion in left, center, right {
+    .texto-#{$alineacion} {
+        text-align: $alineacion;
+    }
+}
+
+// Colores de texto
+@each $nombre, $color in (verde: $verde, ocre: $ocre, gris: $gris) {
+    .color-#{$nombre} {
+        color: $color;
+    }
+}
+
+.solo-lector {
+    @include solo-lector;
+}
+
+.destacado {
+    font-size: 1.2rem;
+}
+
+// Mensaje de depuración al compilar: lo veo en la consola de Gulp
+@debug "Framework compilado con #{$columnas} columnas y #{length($familias)} familias";

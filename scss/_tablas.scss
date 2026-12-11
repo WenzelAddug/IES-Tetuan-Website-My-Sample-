@@ -1,0 +1,61 @@
+//// Tablas
+//// @group tablas
+//// @author Wenzel Addug
+
+/// Colores de las cabeceras de columna. Los recorro con @while y nth()
+/// @type List
+$colores-columnas: $verde, darken($verde, 4%), darken($verde, 8%), darken($verde, 12%);
+
+.tabla-envoltura {
+    overflow-x: auto;
+    margin-bottom: wa-espacio(4);
+    @include caja($blanco, 1px solid rgba($tinta, 0.1));
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+
+    caption {
+        @include letra-titulo;
+        text-align: left;
+        padding: wa-espacio(2);
+        caption-side: top;
+    }
+
+    th,
+    td {
+        padding: wa-espacio(1.5) wa-espacio(2);
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba($tinta, 0.08);
+    }
+
+    thead th {
+        color: $blanco;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        @include transicion(background-color);
+
+        &:nth-child(even) {
+            background-color: wa-suave($verde, 95%);
+        }
+
+        &:hover {
+            background-color: wa-suave($ocre, 85%);
+        }
+    }
+}
+
+// Cada cabecera de columna un poco más oscura que la anterior (@while)
+$n: 1;
+@while $n <= length($colores-columnas) {
+    .tabla thead th:nth-child(#{$n}) {
+        background-color: nth($colores-columnas, $n);
+    }
+    $n: $n + 1;
+}

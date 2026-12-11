@@ -1,0 +1,78 @@
+//// Menú de navegación principal
+//// @group menu
+//// @author Wenzel Addug
+
+.menu {
+    background-color: $verde;
+
+    // Botón para abrir el menú en el móvil (lo maneja menu.js)
+    &__boton {
+        display: flex;
+        align-items: center;
+        gap: wa-espacio(1);
+        width: 100%;
+        padding: wa-espacio(1.5) wa-espacio(3);
+        background: none;
+        border: 0;
+        color: $blanco;
+        font: {
+            family: inherit;
+            size: 1rem;
+            weight: 700;
+        }
+        cursor: pointer;
+
+        @media #{$medio} and (min-width: $escritorio) {
+            display: none;
+        }
+    }
+
+    &__lista {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 0 0 wa-espacio(2);
+
+        // menu.js le pone la clase "abierto"
+        &.abierto {
+            display: block;
+        }
+
+        @media #{$medio} and (min-width: $escritorio) {
+            display: flex;
+            padding: 0;
+        }
+    }
+
+    &__enlace {
+        display: block;
+        padding: wa-espacio(1.5) wa-espacio(3);
+        color: $blanco;
+        text-decoration: none;
+        font-weight: 600;
+        border-left: 4px solid transparent;
+        @include transicion(background-color);
+
+        &:hover,
+        &:focus {
+            color: $blanco;
+            background-color: darken($verde, 6%);
+        }
+
+        // Página actual
+        &[aria-current="page"] {
+            border-left-color: $ocre;
+            background-color: darken($verde, 6%);
+        }
+
+        @media #{$medio} and (min-width: $escritorio) {
+            padding: wa-espacio(2) wa-espacio(2.5);
+            border-left: 0;
+            border-bottom: 4px solid transparent;
+
+            &[aria-current="page"] {
+                border-bottom-color: $ocre;
+            }
+        }
+    }
+}

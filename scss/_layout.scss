@@ -1,0 +1,120 @@
+//// Layout: contenedor, secciones y rejilla de 12 columnas
+//// @group layout
+//// @author Wenzel Addug
+
+.contenedor {
+    @include centrado;
+    padding: 0 wa-espacio(3);
+}
+
+.seccion {
+    padding: wa-espacio(8) 0;
+
+    &--clara {
+        background-color: $blanco;
+    }
+
+    &--verde {
+        background-color: $verde;
+        color: $blanco;
+
+        h2,
+        h3 {
+            color: $blanco;
+        }
+
+        a {
+            color: $ocre;
+        }
+    }
+
+    // Título de sección con su raya ocre
+    &__titulo {
+        margin-top: 0;
+        @include subrayado;
+    }
+
+    &__intro {
+        font-size: 1.15rem;
+        color: $gris;
+        margin-bottom: wa-espacio(5);
+    }
+}
+
+// Rejilla: una fila flexible
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 ($hueco * -0.5);
+}
+
+// En móvil todas las columnas ocupan el 100%
+[class*="col-"] {
+    width: 100%;
+    padding: 0 ($hueco * 0.5);
+    margin-bottom: $hueco;
+}
+
+// Columnas para tablet (col-t-*) y escritorio (col-e-*), generadas con @for
+@media #{$medio} and (min-width: $tablet) {
+    @for $i from 1 through $columnas {
+        .col-t-#{$i} {
+            width: wa-columna($i);
+        }
+    }
+}
+
+@media #{$medio} and (min-width: $escritorio) {
+    @for $i from 1 through $columnas {
+        .col-e-#{$i} {
+            width: wa-columna($i);
+        }
+    }
+}
+
+// Contenido principal + barra lateral
+.con-lateral {
+    display: grid;
+    gap: wa-espacio(5);
+
+    @media #{$medio} and (min-width: $escritorio) {
+        grid-template-columns: 1fr 320px;
+    }
+}
+
+// Cabecera de las páginas interiores
+.cabecera-pagina {
+    padding: wa-espacio(7) 0 wa-espacio(6);
+    background-color: wa-suave($verde, 90%);
+    border-bottom: 1px solid wa-suave($verde, 70%);
+
+    h1 {
+        margin: wa-espacio(1) 0 0;
+    }
+
+    p {
+        margin: wa-espacio(2) 0 0;
+        color: $gris;
+        font-size: 1.15rem;
+    }
+}
+
+// Migas de pan
+.migas {
+    font-size: 0.9rem;
+    color: $gris;
+
+    ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    li + li::before {
+        content: "/";
+        margin: 0 wa-espacio(1);
+        color: rgba($tinta, 0.3);
+    }
+}

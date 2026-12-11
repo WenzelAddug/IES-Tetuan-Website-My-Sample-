@@ -1,0 +1,47 @@
+//// Pie de página
+//// @group pie
+//// @author Wenzel Addug
+
+.pie {
+    background-color: $tinta;
+    color: rgba($blanco, 0.8);
+    padding: wa-espacio(7) 0 wa-espacio(3);
+    font-size: 0.95rem;
+
+    h2 {
+        color: $blanco;
+        font-size: 1.05rem;
+        margin: 0 0 wa-espacio(2);
+    }
+
+    a {
+        color: $blanco;
+
+        &:hover {
+            color: $ocre;
+        }
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            margin-bottom: wa-espacio(1);
+        }
+    }
+
+    &__legal {
+        margin-top: wa-espacio(4);
+        padding-top: wa-espacio(3);
+        border-top: 1px solid rgba($blanco, 0.12);
+        font-size: 0.85rem;
+        color: rgba($blanco, 0.6);
+
+        p {
+            max-width: none;
+            margin: 0;
+        }
+    }
+}

@@ -1,0 +1,81 @@
+//// Botones. Uso un placeholder (%boton) y @extend como en los apuntes.
+//// @group botones
+//// @author Wenzel Addug
+
+/// Estilo común de todos los botones (no sale en el CSS por sí solo)
+%boton {
+    display: inline-flex;
+    align-items: center;
+    gap: wa-espacio(1);
+    padding: wa-espacio(1.5) wa-espacio(3);
+    border: 2px solid transparent;
+    border-radius: $radio;
+    font: {
+        family: inherit;
+        size: 1rem;
+        weight: 700;
+    }
+    text-decoration: none;
+    cursor: pointer;
+    @include transicion;
+
+    &:hover {
+        @include transformar(translateY(-2px));
+    }
+}
+
+/// Botones de color: genero .boton--verde, .boton--ocre... con @each
+/// @type Map
+$botones: (
+    "verde": $verde,
+    "ocre": $ocre,
+    "tinta": $tinta
+);
+
+.boton {
+    @extend %boton;
+}
+
+@each $nombre, $color in $botones {
+    .boton--#{$nombre} {
+        @extend %boton;
+        background-color: $color;
+        color: wa-texto-sobre($color);
+
+        &:hover,
+        &:focus {
+            background-color: darken($color, 7%);
+            color: wa-texto-sobre($color);
+        }
+    }
+}
+
+// Botón con solo borde
+.boton--borde {
+    @extend %boton;
+    background-color: transparent;
+    border-color: currentColor;
+    color: inherit;
+
+    &:hover,
+    &:focus {
+        color: inherit;
+        background-color: rgba($blanco, 0.12);
+    }
+}
+
+// Botón de filtro (página de enseñanzas)
+.filtro {
+    @extend %boton;
+    padding: wa-espacio(1) wa-espacio(2);
+    background-color: $blanco;
+    border-color: rgba($tinta, 0.15);
+    color: $tinta;
+    font-weight: 600;
+
+    &.activo {
+        background-color: $tinta;
+        border-color: $tinta;
+        color: $blanco;
+    }
+}

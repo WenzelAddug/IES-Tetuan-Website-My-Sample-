@@ -1,0 +1,82 @@
+//// Listas
+//// @group listas
+//// @author Wenzel Addug
+
+// Lista con iconos de comprobación (usa FontAwesome)
+.lista-check {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 wa-espacio(3);
+
+    li {
+        position: relative;
+        padding-left: wa-espacio(4);
+        margin-bottom: wa-espacio(1.5);
+
+        &::before {
+            content: "\f00c";
+            font: {
+                family: "Font Awesome 6 Free";
+                weight: 900;
+            }
+            position: absolute;
+            left: 0;
+            top: 0.1em;
+            color: $verde;
+        }
+    }
+}
+
+// Lista de datos (dt / dd) en dos columnas
+.lista-datos {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: wa-espacio(1) wa-espacio(3);
+
+    dt {
+        font-weight: 700;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+// Línea de tiempo para la historia del centro
+.linea-tiempo {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 wa-espacio(4);
+    border-left: 3px solid wa-suave($verde, 60%);
+
+    li {
+        position: relative;
+        margin-bottom: wa-espacio(4);
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: -(wa-espacio(4) + 0.55rem);
+            top: 0.35rem;
+            width: 0.9rem;
+            height: 0.9rem;
+            border-radius: 50%;
+            background-color: $ocre;
+            border: 3px solid $papel;
+        }
+    }
+
+    &__anio {
+        display: block;
+        @include letra-titulo(900);
+        color: $verde;
+        font-size: 1.3rem;
+    }
+}
+
+// Lista sin viñetas ni márgenes
+.lista-limpia {
+    list-style: none;
+    padding-left: 0;
+}

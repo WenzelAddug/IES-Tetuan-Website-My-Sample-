@@ -1,0 +1,23 @@
+//// Archivo principal de mi framework. Solo importa los parciales en orden.
+//// @author Wenzel Addug
+
+// 1. Configuración (no genera CSS)
+@import "variables", "funciones", "mixins";
+
+// Fuentes de Google Fonts con interpolación (SASS II: @import url)
+@import url("https://fonts.googleapis.com/css2?family=#{$fuentes-google}&display=swap");
+
+// 2. Hoja de reseteo
+@import "../vendors/normalize";
+
+// 3. Elementos generales
+@import "base";
+
+// 4. Framework: layout, tablas, listas, imágenes, formularios, menú
+@import "layout", "tablas", "listas", "imagenes", "formularios", "menu";
+
+// 5. Componentes propios de la web
+@import "botones", "tarjetas", "avisos", "cabecera", "portada", "pie";
+
+// 6. Clases de utilidad (al final para que ganen)
+@import "utilidades";

@@ -1,0 +1,112 @@
+//// Cabecera de la web: barra de contacto + nombre del centro
+//// @group cabecera
+//// @author Wenzel Addug
+
+.barra-contacto {
+    background-color: $tinta;
+    color: rgba($blanco, 0.85);
+    font-size: 0.88rem;
+
+    .contenedor {
+        display: flex;
+        flex-wrap: wrap;
+        gap: wa-espacio(1) wa-espacio(3);
+        padding: {
+            top: wa-espacio(1);
+            bottom: wa-espacio(1);
+        }
+    }
+
+    a {
+        color: $blanco;
+        text-decoration: none;
+
+        &:hover {
+            color: $ocre;
+        }
+    }
+
+    i {
+        color: $ocre;
+        margin-right: wa-espacio(0.75);
+    }
+
+    // El horario solo se ve a partir de tablet
+    &__horario {
+        display: none;
+
+        @media #{$medio} and (min-width: $tablet) {
+            display: block;
+            margin-left: auto;
+        }
+    }
+}
+
+.cabecera {
+    background-color: $blanco;
+    border-bottom: 1px solid rgba($tinta, 0.08);
+
+    .contenedor {
+        display: flex;
+        align-items: center;
+        gap: wa-espacio(2);
+        padding: {
+            top: wa-espacio(2.5);
+            bottom: wa-espacio(2.5);
+        }
+    }
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: wa-espacio(2);
+    color: $tinta;
+    text-decoration: none;
+
+    &:hover {
+        color: $tinta;
+    }
+
+    &__escudo {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+    }
+
+    &__texto {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__tipo {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $verde;
+    }
+
+    &__nombre {
+        @include letra-titulo(900);
+        font-size: 1.15rem;
+
+        @media #{$medio} and (min-width: $tablet) {
+            font-size: 1.45rem;
+        }
+    }
+}
+
+// Lema a la derecha, solo en escritorio
+.cabecera__lema {
+    display: none;
+    margin: 0 0 0 auto;
+    max-width: 22rem;
+    font-size: 0.95rem;
+    color: $gris;
+    text-align: right;
+
+    @media #{$medio} and (min-width: $escritorio) {
+        display: block;
+    }
+}

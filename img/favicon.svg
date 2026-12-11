@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Escudo del IES Tetuán de las Victorias">
+  <path d="M32 3 L58 11 V31 C58 46 46 56 32 61 C18 56 6 46 6 31 V11 Z" fill="hsl(162, 62%, 22%)"/>
+  <path d="M32 8 L53 14.5 V31 C53 43 43.5 51.5 32 55.8 C20.5 51.5 11 43 11 31 V14.5 Z" fill="none" stroke="hsl(38, 88%, 52%)" stroke-width="2"/>
+  <path d="M20 20 H44 V26 H35.5 V46 H28.5 V26 H20 Z" fill="#ffffff"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" font-weight="700" fill="hsl(38, 88%, 52%)">1933</text>
+</svg>

@@ -1,0 +1,98 @@
+//// Formularios
+//// @group formularios
+//// @author Wenzel Addug
+
+/// Placeholder con el estilo común de los campos (se usa con @extend)
+%campo {
+    display: block;
+    width: 100%;
+    padding: wa-espacio(1.5) wa-espacio(2);
+    @include caja($blanco, 2px solid rgba($tinta, 0.18));
+    font: {
+        family: inherit;
+        size: 1rem;
+    }
+    color: $tinta;
+    @include transicion(border-color);
+
+    &:focus {
+        border-color: $verde;
+        outline: 3px solid rgba($verde, 0.2);
+        outline-offset: 0;
+    }
+}
+
+.formulario {
+    @include caja($blanco, 1px solid rgba($tinta, 0.1));
+    @include sombra(1);
+    padding: wa-espacio(4);
+}
+
+.campo {
+    margin-bottom: wa-espacio(3);
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: wa-espacio(0.75);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+        @extend %campo;
+    }
+
+    textarea {
+        min-height: 9rem;
+        resize: vertical;
+    }
+
+    // Campo con error (la clase la pone el JS)
+    &.con-error {
+        input,
+        select,
+        textarea {
+            border-color: map-get($colores-aviso, "error");
+        }
+    }
+}
+
+// Mensaje de error debajo de cada campo
+.error-campo {
+    margin: wa-espacio(0.5) 0 0;
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    color: map-get($colores-aviso, "error");
+}
+
+.campo-check {
+    display: flex;
+    gap: wa-espacio(1);
+    align-items: flex-start;
+    margin-bottom: wa-espacio(1);
+
+    input {
+        margin-top: 0.3rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        accent-color: $verde;
+    }
+}
+
+.ayuda {
+    font-size: 0.9rem;
+    color: $gris;
+}
+
+// Campo trampa para bots: oculto a la vista
+.trampa {
+    @include solo-lector;
+}
+
+.campo--estrecho {
+    max-width: 22rem;
+}

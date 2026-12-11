@@ -1,0 +1,107 @@
+//// Portada (index.html): bloque principal, accesos rápidos y fecha
+//// @group portada
+//// @author Wenzel Addug
+
+.portada {
+    position: relative;
+    overflow: hidden;
+    background-color: $verde;
+    // degradado con dos tonos del mismo verde
+    background-image: linear-gradient(135deg, $verde 0%, darken($verde, 9%) 100%);
+    color: $blanco;
+    padding: wa-espacio(9) 0 wa-espacio(10);
+
+    // Franja ocre decorativa girada
+    &::after {
+        content: "";
+        position: absolute;
+        right: -6rem;
+        bottom: -3rem;
+        width: 22rem;
+        height: 6rem;
+        background-color: $ocre;
+        opacity: 0.9;
+        @include transformar(rotate(-12deg));
+    }
+
+    &__antetitulo {
+        display: inline-block;
+        margin-bottom: wa-espacio(2);
+        padding: wa-espacio(0.5) wa-espacio(1.5);
+        @include caja(rgba($blanco, 0.12));
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        margin: 0 0 wa-espacio(3);
+        max-width: 18ch;
+        color: $blanco;
+        font-size: 2.3rem;
+
+        @media #{$medio} and (min-width: $tablet) {
+            font-size: 3.3rem;
+        }
+    }
+
+    p {
+        font-size: 1.2rem;
+        color: rgba($blanco, 0.9);
+    }
+
+    &__botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: wa-espacio(2);
+        margin-top: wa-espacio(4);
+    }
+
+    // Fecha y estado de Secretaría que escribe inicio.js
+    &__hoy {
+        position: relative;
+        z-index: 1;
+        margin-top: wa-espacio(5);
+        font-size: 0.95rem;
+        color: rgba($blanco, 0.85);
+
+        i {
+            color: $ocre;
+            margin-right: wa-espacio(1);
+        }
+    }
+}
+
+// Accesos rápidos que se montan encima del final de la portada
+.accesos {
+    margin-top: -(wa-espacio(6));
+    position: relative;
+    z-index: 2;
+
+    &__enlace {
+        display: flex;
+        align-items: center;
+        gap: wa-espacio(2);
+        height: 100%;
+        padding: wa-espacio(3);
+        @include caja($blanco);
+        @include sombra(2);
+        color: $tinta;
+        text-decoration: none;
+        font-weight: 700;
+        @include transicion;
+
+        i {
+            font-size: 1.5rem;
+            color: $verde;
+            width: 2rem;
+            text-align: center;
+        }
+
+        &:hover {
+            color: $verde;
+            @include transformar(translateY(-3px));
+        }
+    }
+}

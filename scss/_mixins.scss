@@ -1,0 +1,85 @@
+//// Mixins del framework (SASS III)
+//// @group mixins
+//// @author Wenzel Addug
+
+/// Centra un bloque y le pone el ancho máximo del contenedor
+@mixin centrado {
+    max-width: $ancho-contenedor;
+    margin: {
+        left: auto;
+        right: auto;
+    }
+}
+
+/// Fuente de los títulos (propiedades anidadas, SASS I)
+/// @param {Number} $peso [700]
+@mixin letra-titulo($peso: 700) {
+    font: {
+        family: $fuente-titulos;
+        weight: $peso;
+    }
+    line-height: 1.2;
+}
+
+/// Caja con fondo, radio y borde opcional.
+/// Si $borde es null no se escribe la propiedad border.
+/// @param {Color} $fondo
+/// @param {Color | Null} $borde [null]
+/// @param {Number} $radio [$radio]
+@mixin caja($fondo, $borde: null, $radio: $radio) {
+    background-color: $fondo;
+    border: $borde;
+    border-radius: $radio;
+}
+
+/// Sombra suave, solo si $con-sombras es true
+/// @param {Number} $nivel [1] - 1 suave, 2 más marcada
+@mixin sombra($nivel: 1) {
+    @if $con-sombras {
+        @if $nivel == 1 {
+            box-shadow: 0 1px 3px rgba($tinta, 0.12), 0 1px 2px rgba($tinta, 0.08);
+        } @else {
+            box-shadow: 0 10px 24px rgba($tinta, 0.14), 0 3px 6px rgba($tinta, 0.08);
+        }
+    }
+}
+
+/// Transformación con prefijos de navegador (ejemplo de los apuntes)
+/// @param {String} $propiedad - la función de transformación
+@mixin transformar($propiedad) {
+    -webkit-transform: $propiedad;
+    -ms-transform: $propiedad;
+    transform: $propiedad;
+}
+
+/// Transición con prefijo
+/// @param {String} $que [all]
+/// @param {Number} $tiempo [0.2s]
+@mixin transicion($que: all, $tiempo: 0.2s) {
+    -webkit-transition: $que $tiempo ease;
+    transition: $que $tiempo ease;
+}
+
+/// Oculta un elemento a la vista pero lo deja para los lectores de pantalla
+@mixin solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/// Raya de color debajo de un título
+/// @param {Color} $color [$ocre]
+/// @param {Number} $ancho [3rem]
+@mixin subrayado($color: $ocre, $ancho: 3rem) {
+    &::after {
+        content: "";
+        display: block;
+        width: $ancho;
+        height: 4px;
+        margin-top: wa-espacio(1.5);
+        background-color: $color;
+    }
+}

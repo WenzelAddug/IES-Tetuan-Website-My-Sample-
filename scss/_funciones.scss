@@ -1,0 +1,52 @@
+//// Funciones propias. Llevan el prefijo "wa-" (mis iniciales) para no
+//// confundirlas con las de Sass o CSS, como recomiendan los apuntes (SASS V).
+//// @group funciones
+//// @author Wenzel Addug
+
+@use "sass:math";
+
+/// Devuelve un múltiplo de la unidad de espaciado
+/// @param {Number} $veces [2] - cuántas unidades quiero
+/// @return {Number}
+/// @example scss
+///   padding: wa-espacio(4); // 2rem
+@function wa-espacio($veces: 2) {
+    @return $espacio * $veces;
+}
+
+/// Ancho en % de una columna del layout
+/// @param {Number} $n - columnas que ocupa
+/// @return {Number}
+@function wa-columna($n) {
+    @if $n > $columnas {
+        @warn "Has pedido #{$n} columnas y solo hay #{$columnas}";
+        $n: $columnas;
+    }
+    @return math.percentage(math.div($n, $columnas));
+}
+
+/// Elige texto blanco o tinta según lo claro que sea el fondo
+/// @param {Color} $fondo - color del fondo
+/// @return {Color}
+@function wa-texto-sobre($fondo) {
+    @if lightness($fondo) > 60% {
+        @return $tinta;
+    } @else {
+        @return $blanco;
+    }
+}
+
+/// Versión clara de un color (para fondos suaves)
+/// @param {Color} $color
+/// @param {Number} $cantidad [88%] - cuánto blanco mezclo
+/// @return {Color}
+@function wa-suave($color, $cantidad: 88%) {
+    @return mix($blanco, $color, $cantidad);
+}
+
+/// Pasa píxeles a rem (sobre 16px)
+/// @param {Number} $px
+/// @return {Number}
+@function wa-rem($px) {
+    @return math.div($px, 16px) * 1rem;
+}

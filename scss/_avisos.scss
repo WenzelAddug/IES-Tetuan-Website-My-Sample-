@@ -1,0 +1,32 @@
+//// Avisos y mensajes (éxito, info, atención, error)
+//// @group avisos
+//// @author Wenzel Addug
+
+/// Genera el estilo de un aviso a partir de su tipo
+/// @param {String} $tipo - clave del mapa $colores-aviso
+@mixin aviso($tipo) {
+    $color: map-get($colores-aviso, $tipo);
+    @include caja(wa-suave($color, 88%));
+    border-left: 5px solid $color;
+    color: darken($color, 15%);
+}
+
+.aviso {
+    padding: wa-espacio(2) wa-espacio(3);
+    margin-bottom: wa-espacio(3);
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@each $tipo, $color in $colores-aviso {
+    .aviso--#{$tipo} {
+        @include aviso($tipo);
+    }
+}
+
+// Aviso que el JS esconde/enseña
+.oculto {
+    display: none;
+}
