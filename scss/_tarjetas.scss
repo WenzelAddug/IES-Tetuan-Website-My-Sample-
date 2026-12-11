@@ -97,3 +97,11 @@
         font-weight: 600;
     }
 }
+
+// Foto de la noticia arriba de la tarjeta
+.tarjeta__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: $nude;
+}
