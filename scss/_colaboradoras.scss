@@ -1,0 +1,66 @@
+//// Cinta de empresas colaboradoras que se mueve sola (@keyframes, tema 2.8)
+//// @group colaboradoras
+//// @author Wenzel Addug
+
+/// Segundos que tarda la cinta en dar una vuelta
+/// @type Number
+$duracion-cinta: 60s;
+
+@keyframes desplazar {
+    from {
+        @include transformar(translateX(0));
+    }
+    to {
+        @include transformar(translateX(-100%));
+    }
+}
+
+.colaboradoras {
+    overflow: hidden;
+
+    &__pista {
+        display: flex;
+        width: max-content;
+        margin-top: wa-espacio(2);
+
+        // se para al pasar el ratón por encima
+        &:hover .colaboradoras__lista {
+            animation-play-state: paused;
+        }
+    }
+
+    &__lista {
+        display: flex;
+        gap: wa-espacio(2);
+        margin: 0;
+        padding: 0 wa-espacio(1);
+        list-style: none;
+        animation: desplazar $duracion-cinta linear infinite;
+    }
+
+    &__empresa {
+        padding: wa-espacio(1.5) wa-espacio(3);
+        @include caja($blanco);
+        color: $azul;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    // Si el usuario pide menos movimiento, la cinta se queda quieta y baja de línea
+    @media (prefers-reduced-motion: reduce) {
+        &__pista {
+            width: auto;
+            @include centrado;
+            padding: 0 wa-espacio(3);
+        }
+
+        &__lista {
+            flex-wrap: wrap;
+            animation: none;
+
+            &[aria-hidden="true"] {
+                display: none;
+            }
+        }
+    }
+}

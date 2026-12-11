@@ -80,3 +80,35 @@
     list-style: none;
     padding-left: 0;
 }
+
+// Lista de enlaces con icono (bloque "Destacados" de la portada)
+.lista-enlaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        border-bottom: 1px solid $nude;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: wa-espacio(1.5);
+        padding: wa-espacio(1.75) wa-espacio(1);
+        font-weight: 600;
+        text-decoration: none;
+        @include transicion(background-color);
+
+        &:hover,
+        &:focus {
+            background-color: wa-suave($celeste, 70%);
+        }
+    }
+
+    i {
+        width: 1.5rem;
+        text-align: center;
+        color: $azul;
+    }
+}

@@ -6,8 +6,8 @@ Web del IES Tetuán de las Victorias hecha para 2º DAW con **mi propio framewor
 
 | Página | Qué tiene |
 | --- | --- |
-| `index.html` | Portada, accesos rápidos, familias profesionales, cifras y últimas noticias |
-| `centro.html` | Historia (línea de tiempo), proyectos y ubicación |
+| `index.html` | Portada, accesos rápidos, familias, cifras, noticias, destacados y empresas colaboradoras |
+| `centro.html` | Historia, valores, premios, proyectos y ubicación (Google Maps) |
 | `ensenanzas.html` | Tabla de los 9 ciclos con filtro por familia |
 | `secretaria.html` | Horario, certificados (con calculadora de fecha), trámites |
 | `noticias.html` | Noticias con filtro por categoría |
@@ -45,6 +45,7 @@ Partes del framework: reseteo, FontAwesome, elementos generales (`_base`), layou
 - `@media` anidado con variables (`@media #{$medio} and (min-width: $tablet)`).
 - `@extend` con placeholders (`%boton`, `%campo`).
 - `@debug`, `@warn` y `@error`.
+- `@keyframes` para la cinta de empresas colaboradoras (se para con `prefers-reduced-motion`).
 - Mixins con parámetros y valores por defecto (`transformar`, `sombra`, `caja`, `subrayado`...).
 - `@if / @else if / @else`, `@for` (columnas y márgenes), `@each` con listas y mapas (familias, avisos, botones, títulos), `@while` con `nth()` (cabeceras de la tabla).
 - Funciones propias con prefijo `wa-` (`wa-espacio`, `wa-columna`, `wa-texto-sobre`, `wa-suave`, `wa-rem`) y funciones de Sass (`darken`, `mix`, `rgba`, `lightness`, `map-get`, `math.div`).
@@ -57,6 +58,6 @@ Funciones, arrays, `Set`, clases (`Noticia`), `Date`, expresiones regulares para
 
 `servidor/contacto.php` recibe el formulario: `filter_input`, validación con `preg_match` y `filter_var`, clase `Mensaje`, sesiones para no enviar mensajes seguidos, PDO con consulta preparada y `htmlspecialchars`. Para probarlo con XAMPP importa `servidor/sql/ies_tetuan.sql` y cambia los datos de `servidor/conexion.php`. En GitHub Pages no hay PHP, así que allí el formulario solo se valida.
 
-> Las fechas de las noticias son orientativas: los titulares salen de las publicaciones del centro.
+> Las noticias salen de las publicaciones de Instagram del centro (@iestetuan) y enlazan a ellas.
 
 Hecho por Wenzel Addug · 2º DAW · curso 2026/27

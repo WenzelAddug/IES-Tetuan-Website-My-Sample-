@@ -105,3 +105,34 @@
         }
     }
 }
+
+// Llamada final de la portada
+.futuro {
+    background-color: $nude;
+
+    &__ante {
+        margin: 0 auto;
+        @include letra-titulo;
+        font-size: 1.2rem;
+        color: $azul-medio;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    &__titulo {
+        margin: wa-espacio(1) 0 wa-espacio(4);
+        font-size: 2.2rem;
+
+        @media #{$medio} and (min-width: $tablet) {
+            font-size: 3rem;
+        }
+    }
+
+    &__botones {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: wa-espacio(2);
+        max-width: none;
+    }
+}

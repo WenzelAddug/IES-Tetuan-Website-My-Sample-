@@ -45,3 +45,44 @@
         }
     }
 }
+
+// Redes sociales: botones redondos con los iconos de FontAwesome
+.redes {
+    margin-top: wa-espacio(5);
+    text-align: center;
+
+    &__lista {
+        display: flex;
+        justify-content: center;
+        gap: wa-espacio(1.5);
+    }
+
+    li {
+        margin: 0;
+    }
+
+    &__enlace {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 2px solid rgba($blanco, 0.8);
+        border-radius: 50%;
+        text-decoration: none;
+        font-size: 1.1rem;
+        @include transicion;
+
+        &:hover,
+        &:focus {
+            background-color: $celeste;
+            border-color: $celeste;
+            color: $tinta;
+        }
+    }
+
+    &__extra {
+        margin: wa-espacio(2) auto 0;
+        font-size: 0.9rem;
+    }
+}
