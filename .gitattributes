@@ -1,0 +1,4 @@
+# Que GitHub cuente los scripts de MySQL en la barra de lenguajes
+*.sql linguist-detectable=true
+# Finales de línea de Linux en los scripts de Bash (también desde Windows)
+*.sh text eol=lf

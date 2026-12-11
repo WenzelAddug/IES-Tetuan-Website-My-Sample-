@@ -1,2 +1,4 @@
 node_modules/
 dist/
+java/gestor-tetuan/target/
+/java/gestor-tetuan/ciclos.xml

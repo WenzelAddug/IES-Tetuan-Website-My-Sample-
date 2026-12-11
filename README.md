@@ -67,10 +67,32 @@ Funciones, arrays, `Set`, clases (`Noticia`), `Date`, expresiones regulares para
 
 `menu.js` abre el menú del móvil y los submenús desplegables (`getElementsByClassName`, `aria-expanded`, `onkeydown` para cerrar con Escape). En el escritorio los submenús también se abren con `:hover` y `:focus-within`, así funcionan sin JavaScript.
 
+## Lo de 1º DAW
+
+El proyecto también usa lo que aprendí en primero, con los datos reales del centro:
+
+| Módulo de 1º | Carpeta | Qué hay |
+| --- | --- | --- |
+| Bases de Datos (MySQL) | `bd/` | `01_esquema.sql` (tablas, claves, `CHECK`, N:M), `02_datos.sql` (3 familias, 9 ciclos, 53 módulos de ASIR/DAM/DAW y 131 empresas), `03_consultas.sql` (JOIN, GROUP BY, HAVING, subconsultas, vistas), `04_programacion.sql` (función, procedimientos con cursor y `SIGNAL`, triggers de auditoría), `05_usuarios.sql` (usuarios y `GRANT`) |
+| Programación (Java) | `java/gestor-tetuan/` | Menú de consola con clases (`Ciclo`, `Modulo`, `Empresa`, enum `Grado`), `ArrayList`, interfaces `Comparable`, excepciones, JDBC con `PreparedStatement` y `CallableStatement` (patrón DAO) |
+| Entornos de Desarrollo | `java/gestor-tetuan/src/test/` | Proyecto Maven y 31 pruebas con JUnit 5 (también parametrizadas) |
+| Lenguajes de Marcas | `xml/` | `ciclos.xml` (lo genera el programa en Java), `ciclos.xsd` (tipos, patrones, enumeraciones, `unique`) y `ciclos.xsl` (XSLT con `key`, `sort`, `choose`, `sum`) que da la página `ciclos-xml.html` |
+| Sistemas Informáticos (Bash) | `scripts/` | `instalar-bd.sh` (crea la base de datos) y `copia-seguridad.sh` (copia con `mysqldump`, comprimida, con log y borrado de copias antiguas; se puede poner en `cron`) |
+
+```bash
+./scripts/instalar-bd.sh root            # crea tetuan_centro
+cd java/gestor-tetuan
+mvn test                                 # pruebas JUnit
+mvn compile exec:java                    # menú (datos de conexión en src/main/resources/bd.properties)
+xsltproc xml/ciclos.xsl xml/ciclos.xml > ciclos-xml.html   # desde la raíz, si cambias el XML
+```
+
+Chrome ya no aplica XSLT al abrir un XML, por eso la página `ciclos-xml.html` se genera con `xsltproc` y se sube hecha.
+
 ## PHP (DWES)
 
 `servidor/contacto.php` recibe el formulario: `filter_input`, validación con `preg_match` y `filter_var`, clase `Mensaje`, sesiones para no enviar mensajes seguidos, PDO con consulta preparada y `htmlspecialchars`. Para probarlo con XAMPP importa `servidor/sql/ies_tetuan.sql` y cambia los datos de `servidor/conexion.php`. En GitHub Pages no hay PHP, así que allí el formulario solo se valida.
 
 > Las noticias salen de las publicaciones de Instagram del centro (@iestetuan) y enlazan a ellas.
 
-Hecho por Wenzel Addug · 2º DAW · curso 2026/27
+Hecho por Wenzel Addug · 1º y 2º DAW · curso 2026/27

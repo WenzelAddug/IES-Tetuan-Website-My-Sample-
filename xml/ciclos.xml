@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="ciclos.xsl"?>
+<ciclos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="ciclos.xsd" centro="IES Tetuán de las Victorias">
+    <ciclo codigo="AFES" grado="Superior">
+        <siglas>AFES</siglas>
+        <nombre>Administración y Finanzas, especialidad Seguros</nombre>
+        <familia>Administración y Gestión</familia>
+        <horas total="2000" empresa="1000"/>
+    </ciclo>
+    <ciclo codigo="GA" grado="Medio">
+        <siglas>GA</siglas>
+        <nombre>Gestión Administrativa</nombre>
+        <familia>Administración y Gestión</familia>
+        <horas total="2000" empresa="500"/>
+    </ciclo>
+    <ciclo codigo="AVGE" grado="Superior">
+        <siglas>AVGE</siglas>
+        <nombre>Agencias de Viajes y Gestión de Eventos</nombre>
+        <familia>Hostelería y Turismo</familia>
+        <horas total="2000" empresa="500"/>
+    </ciclo>
+    <ciclo codigo="GIAT" grado="Superior">
+        <siglas>GIAT</siglas>
+        <nombre>Guía, Información y Asistencias Turísticas</nombre>
+        <familia>Hostelería y Turismo</familia>
+        <horas total="2000" empresa="500"/>
+    </ciclo>
+    <ciclo codigo="IFCS01" grado="Superior">
+        <siglas>ASIR</siglas>
+        <nombre>Administración de Sistemas Informáticos en Red</nombre>
+        <familia>Informática y Comunicaciones</familia>
+        <horas total="2000" empresa="500"/>
+        <modulos>
+            <modulo codigo="0371" curso="1" horas="105">Fundamentos de hardware</modulo>
+            <modulo codigo="0372" curso="1" horas="200">Gestión de bases de datos</modulo>
+            <modulo codigo="0369" curso="1" horas="245">Implantación de sistemas operativos</modulo>
+            <modulo codigo="0373" curso="1" horas="110">Lenguajes de marcas y sistemas de gestión de información</modulo>
+            <modulo codigo="0370" curso="1" horas="190">Planificación y administración de redes</modulo>
+            <modulo codigo="CMO" curso="1" horas="50">Fundamentos de computación en la nube</modulo>
+            <modulo codigo="1709" curso="1" horas="100">Itinerario personal para la empleabilidad I</modulo>
+            <modulo codigo="0377" curso="2" horas="110">Administración de sistemas gestores de bases de datos</modulo>
+            <modulo codigo="0374" curso="2" horas="150">Administración de sistemas operativos</modulo>
+            <modulo codigo="0376" curso="2" horas="100">Implantación de aplicaciones web</modulo>
+            <modulo codigo="0378" curso="2" horas="160">Seguridad y alta disponibilidad</modulo>
+            <modulo codigo="0375" curso="2" horas="160">Servicios de red e internet</modulo>
+            <modulo codigo="0179" curso="2" horas="50">Inglés profesional (GS)</modulo>
+            <modulo codigo="1710" curso="2" horas="70">Itinerario personal para la empleabilidad II</modulo>
+            <modulo codigo="1665" curso="2" horas="30">Digitalización aplicada a los sectores productivos (GS)</modulo>
+            <modulo codigo="1708" curso="2" horas="30">Sostenibilidad aplicada al sistema productivo</modulo>
+            <modulo codigo="CMO" curso="2" horas="90">Arquitectura en la nube</modulo>
+            <modulo codigo="0379" curso="2" horas="50">Proyecto intermodular de administración de sistemas informáticos en red</modulo>
+        </modulos>
+    </ciclo>
+    <ciclo codigo="IFCS02" grado="Superior">
+        <siglas>DAM</siglas>
+        <nombre>Desarrollo de Aplicaciones Multiplataforma</nombre>
+        <familia>Informática y Comunicaciones</familia>
+        <horas total="2000" empresa="500"/>
+        <modulos>
+            <modulo codigo="0484" curso="1" horas="205">Bases de datos</modulo>
+            <modulo codigo="0487" curso="1" horas="60">Entornos de desarrollo</modulo>
+            <modulo codigo="0373" curso="1" horas="110">Lenguajes de marcas y sistemas de gestión de información</modulo>
+            <modulo codigo="0485" curso="1" horas="270">Programación</modulo>
+            <modulo codigo="0483" curso="1" horas="205">Sistemas informáticos</modulo>
+            <modulo codigo="CMO" curso="1" horas="50">Módulo profesional optativo</modulo>
+            <modulo codigo="1709" curso="1" horas="100">Itinerario personal para la empleabilidad I</modulo>
+            <modulo codigo="0486" curso="2" horas="165">Acceso a datos</modulo>
+            <modulo codigo="0488" curso="2" horas="150">Desarrollo de interfaces</modulo>
+            <modulo codigo="0490" curso="2" horas="135">Programación de servicios y procesos</modulo>
+            <modulo codigo="0489" curso="2" horas="135">Programación multimedia y dispositivos móviles</modulo>
+            <modulo codigo="0491" curso="2" horas="95">Sistemas de gestión empresarial</modulo>
+            <modulo codigo="0179" curso="2" horas="50">Inglés profesional (GS)</modulo>
+            <modulo codigo="1710" curso="2" horas="70">Itinerario personal para la empleabilidad II</modulo>
+            <modulo codigo="1665" curso="2" horas="30">Digitalización aplicada a los sectores productivos (GS)</modulo>
+            <modulo codigo="1708" curso="2" horas="30">Sostenibilidad aplicada al sistema productivo</modulo>
+            <modulo codigo="CMO" curso="2" horas="90">Módulo profesional optativo</modulo>
+            <modulo codigo="0492" curso="2" horas="50">Proyecto intermodular de desarrollo de aplicaciones multiplataforma</modulo>
+        </modulos>
+    </ciclo>
+    <ciclo codigo="IFCS03" grado="Superior">
+        <siglas>DAW</siglas>
+        <nombre>Desarrollo de Aplicaciones Web</nombre>
+        <familia>Informática y Comunicaciones</familia>
+        <horas total="2000" empresa="500"/>
+        <modulos>
+            <modulo codigo="0484" curso="1" horas="205">Bases de datos</modulo>
+            <modulo codigo="0487" curso="1" horas="60">Entornos de desarrollo</modulo>
+            <modulo codigo="0373" curso="1" horas="110">Lenguajes de marcas y sistemas de gestión de información</modulo>
+            <modulo codigo="0485" curso="1" horas="270">Programación</modulo>
+            <modulo codigo="0483" curso="1" horas="205">Sistemas informáticos</modulo>
+            <modulo codigo="CMO" curso="1" horas="50">Fundamentos de la computación en la nube</modulo>
+            <modulo codigo="1709" curso="1" horas="100">Itinerario personal para la empleabilidad I</modulo>
+            <modulo codigo="0612" curso="2" horas="205">Desarrollo web en entorno cliente</modulo>
+            <modulo codigo="0613" curso="2" horas="265">Desarrollo web en entorno servidor</modulo>
+            <modulo codigo="0614" curso="2" horas="90">Despliegue de aplicaciones web</modulo>
+            <modulo codigo="0615" curso="2" horas="120">Diseño de interfaces web</modulo>
+            <modulo codigo="0179" curso="2" horas="50">Inglés profesional (GS)</modulo>
+            <modulo codigo="1710" curso="2" horas="70">Itinerario personal para la empleabilidad II</modulo>
+            <modulo codigo="1665" curso="2" horas="30">Digitalización aplicada a los sectores productivos (GS)</modulo>
+            <modulo codigo="1708" curso="2" horas="30">Sostenibilidad aplicada al sistema productivo</modulo>
+            <modulo codigo="CMO" curso="2" horas="90">Ampliación de programación en entorno cliente</modulo>
+            <modulo codigo="0616" curso="2" horas="50">Proyecto intermodular de desarrollo de aplicaciones web</modulo>
+        </modulos>
+    </ciclo>
+    <ciclo codigo="IO" grado="Básico">
+        <siglas>IO</siglas>
+        <nombre>Informática de Oficina</nombre>
+        <familia>Informática y Comunicaciones</familia>
+        <horas total="2000" empresa="400"/>
+    </ciclo>
+    <ciclo codigo="SMR" grado="Medio">
+        <siglas>SMR</siglas>
+        <nombre>Sistemas Microinformáticos y Redes</nombre>
+        <familia>Informática y Comunicaciones</familia>
+        <horas total="2000" empresa="500"/>
+    </ciclo>
+</ciclos>

@@ -45,6 +45,11 @@ function mover_php() {
 }
 
 // FontAwesome (el css y las fuentes)
+// XML, XSD y XSLT de Lenguajes de Marcas (el navegador aplica el XSLT)
+function mover_xml() {
+    return src("xml/*").pipe(dest("dist/xml"));
+}
+
 function mover_iconos_css() {
     return src("node_modules/@fortawesome/fontawesome-free/css/all.min.css").pipe(dest("dist/vendors/fontawesome/css"));
 }
@@ -53,7 +58,7 @@ function mover_iconos_fuentes() {
     return src("node_modules/@fortawesome/fontawesome-free/webfonts/*", { encoding: false }).pipe(dest("dist/vendors/fontawesome/webfonts"));
 }
 
-const mover = parallel(mover_html, mover_js, mover_img, mover_php, mover_iconos_css, mover_iconos_fuentes);
+const mover = parallel(mover_html, mover_js, mover_img, mover_php, mover_xml, mover_iconos_css, mover_iconos_fuentes);
 
 // 5. SUBIR: lo hace GitHub Actions (.github/workflows/pages.yml) al hacer push a main
 

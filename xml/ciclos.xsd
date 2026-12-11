@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Esquema de ciclos.xml (1º DAW · Lenguajes de Marcas)
+    Autor: Wenzel Addug
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- Tipos simples con restricciones -->
+    <xs:simpleType name="tipoGrado">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Básico"/>
+            <xs:enumeration value="Medio"/>
+            <xs:enumeration value="Superior"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoSiglas">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Código oficial de 4 cifras o CMO (optativo del centro) -->
+    <xs:simpleType name="tipoCodigoModulo">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}|CMO"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoCurso">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoHoras">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="2000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Módulo: texto con atributos -->
+    <xs:complexType name="tipoModulo">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="codigo" type="tipoCodigoModulo" use="required"/>
+                <xs:attribute name="curso" type="tipoCurso" use="required"/>
+                <xs:attribute name="horas" type="tipoHoras" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="tipoCiclo">
+        <xs:sequence>
+            <xs:element name="siglas" type="tipoSiglas"/>
+            <xs:element name="nombre" type="xs:string"/>
+            <xs:element name="familia" type="xs:string"/>
+            <xs:element name="horas">
+                <xs:complexType>
+                    <xs:attribute name="total" type="tipoHoras" use="required"/>
+                    <xs:attribute name="empresa" type="tipoHoras" use="required"/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="modulos" minOccurs="0">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="modulo" type="tipoModulo" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="codigo" type="xs:ID" use="required"/>
+        <xs:attribute name="grado" type="tipoGrado" use="required"/>
+    </xs:complexType>
+
+    <!-- Elemento raíz -->
+    <xs:element name="ciclos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ciclo" type="tipoCiclo" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="centro" type="xs:string" use="required"/>
+        </xs:complexType>
+        <!-- Las siglas no se pueden repetir -->
+        <xs:unique name="siglasUnicas">
+            <xs:selector xpath="ciclo"/>
+            <xs:field xpath="siglas"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>
