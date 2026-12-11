@@ -4,7 +4,7 @@
 
 /// Colores de las cabeceras de columna. Los recorro con @while y nth()
 /// @type List
-$colores-columnas: $verde, darken($verde, 4%), darken($verde, 8%), darken($verde, 12%);
+$colores-columnas: $azul, darken($azul, 4%), darken($azul, 8%), darken($azul, 12%);
 
 .tabla-envoltura {
     overflow-x: auto;
@@ -42,11 +42,11 @@ $colores-columnas: $verde, darken($verde, 4%), darken($verde, 8%), darken($verde
         @include transicion(background-color);
 
         &:nth-child(even) {
-            background-color: wa-suave($verde, 95%);
+            background-color: wa-suave($azul, 95%);
         }
 
         &:hover {
-            background-color: wa-suave($ocre, 85%);
+            background-color: wa-suave($celeste, 85%);
         }
     }
 }

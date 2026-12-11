@@ -5,13 +5,13 @@
 .portada {
     position: relative;
     overflow: hidden;
-    background-color: $verde;
-    // degradado con dos tonos del mismo verde
-    background-image: linear-gradient(135deg, $verde 0%, darken($verde, 9%) 100%);
+    background-color: $azul;
+    // degradado con dos tonos del mismo azul
+    background-image: linear-gradient(135deg, $azul 0%, darken($azul, 9%) 100%);
     color: $blanco;
     padding: wa-espacio(9) 0 wa-espacio(10);
 
-    // Franja ocre decorativa girada
+    // Franja azul claro decorativa girada
     &::after {
         content: "";
         position: absolute;
@@ -19,7 +19,7 @@
         bottom: -3rem;
         width: 22rem;
         height: 6rem;
-        background-color: $ocre;
+        background-color: $celeste;
         opacity: 0.9;
         @include transformar(rotate(-12deg));
     }
@@ -67,7 +67,7 @@
         color: rgba($blanco, 0.85);
 
         i {
-            color: $ocre;
+            color: $celeste;
             margin-right: wa-espacio(1);
         }
     }
@@ -94,13 +94,13 @@
 
         i {
             font-size: 1.5rem;
-            color: $verde;
+            color: $azul;
             width: 2rem;
             text-align: center;
         }
 
         &:hover {
-            color: $verde;
+            color: $azul;
             @include transformar(translateY(-3px));
         }
     }

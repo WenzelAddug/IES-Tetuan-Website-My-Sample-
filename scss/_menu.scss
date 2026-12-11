@@ -3,7 +3,7 @@
 //// @author Wenzel Addug
 
 .menu {
-    background-color: $verde;
+    background-color: $azul;
 
     // Botón para abrir el menú en el móvil (lo maneja menu.js)
     &__boton {
@@ -56,13 +56,13 @@
         &:hover,
         &:focus {
             color: $blanco;
-            background-color: darken($verde, 6%);
+            background-color: darken($azul, 6%);
         }
 
         // Página actual
         &[aria-current="page"] {
-            border-left-color: $ocre;
-            background-color: darken($verde, 6%);
+            border-left-color: $celeste;
+            background-color: darken($azul, 6%);
         }
 
         @media #{$medio} and (min-width: $escritorio) {
@@ -71,7 +71,7 @@
             border-bottom: 4px solid transparent;
 
             &[aria-current="page"] {
-                border-bottom-color: $ocre;
+                border-bottom-color: $celeste;
             }
         }
     }

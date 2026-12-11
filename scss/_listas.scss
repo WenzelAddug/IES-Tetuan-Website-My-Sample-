@@ -22,7 +22,7 @@
             position: absolute;
             left: 0;
             top: 0.1em;
-            color: $verde;
+            color: $azul;
         }
     }
 }
@@ -48,7 +48,7 @@
     list-style: none;
     margin: 0;
     padding: 0 0 0 wa-espacio(4);
-    border-left: 3px solid wa-suave($verde, 60%);
+    border-left: 3px solid wa-suave($azul, 60%);
 
     li {
         position: relative;
@@ -62,15 +62,15 @@
             width: 0.9rem;
             height: 0.9rem;
             border-radius: 50%;
-            background-color: $ocre;
-            border: 3px solid $papel;
+            background-color: $celeste;
+            border: 3px solid $beige;
         }
     }
 
     &__anio {
         display: block;
         @include letra-titulo(900);
-        color: $verde;
+        color: $azul;
         font-size: 1.3rem;
     }
 }

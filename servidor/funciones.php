@@ -26,7 +26,7 @@ function cabeceraHtml($titulo)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>' . e($titulo) . ' | IES Tetuán de las Victorias</title>
-    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
 <body>
@@ -37,7 +37,7 @@ function cabeceraHtml($titulo)
 
 function pieHtml()
 {
-    echo '        <p class="mt-4"><a class="boton--verde" href="../contacto.html">Volver al formulario</a> <a class="boton" href="../index.html">Ir al inicio</a></p>
+    echo '        <p class="mt-4"><a class="boton--azul" href="../contacto.html">Volver al formulario</a> <a class="boton" href="../index.html">Ir al inicio</a></p>
     </div>
 </main>
 </body>

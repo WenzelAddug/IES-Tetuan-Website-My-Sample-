@@ -71,9 +71,9 @@
 }
 
 /// Raya de color debajo de un título
-/// @param {Color} $color [$ocre]
+/// @param {Color} $color [$celeste]
 /// @param {Number} $ancho [3rem]
-@mixin subrayado($color: $ocre, $ancho: 3rem) {
+@mixin subrayado($color: $celeste, $ancho: 3rem) {
     &::after {
         content: "";
         display: block;

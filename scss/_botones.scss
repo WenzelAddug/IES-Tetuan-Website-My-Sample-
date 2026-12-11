@@ -24,11 +24,11 @@
     }
 }
 
-/// Botones de color: genero .boton--verde, .boton--ocre... con @each
+/// Botones de color: genero .boton--azul, .boton--celeste... con @each
 /// @type Map
 $botones: (
-    "verde": $verde,
-    "ocre": $ocre,
+    "azul": $azul,
+    "celeste": $celeste,
     "tinta": $tinta
 );
 

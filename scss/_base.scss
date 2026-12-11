@@ -14,7 +14,7 @@ html {
 
 body {
     margin: 0;
-    background-color: $papel;
+    background-color: $beige;
     color: $tinta;
     font: {
         family: $fuente-texto;
@@ -43,22 +43,22 @@ p {
 }
 
 a {
-    color: $verde;
+    color: $azul-medio;
     text-decoration: underline;
-    text-decoration-color: rgba($verde, 0.35);
+    text-decoration-color: rgba($azul, 0.35);
     text-underline-offset: 3px;
     @include transicion(color);
 
     &:hover,
     &:focus {
-        color: darken($verde, 8%);
-        text-decoration-color: $ocre;
+        color: $azul;
+        text-decoration-color: $celeste;
     }
 }
 
 // Foco visible para navegar con teclado
 :focus-visible {
-    outline: 3px solid $ocre;
+    outline: 3px solid $azul-medio;
     outline-offset: 2px;
 }
 
@@ -82,7 +82,7 @@ address {
     left: wa-espacio(2);
     top: -4rem;
     padding: wa-espacio(1) wa-espacio(2);
-    @include caja($ocre);
+    @include caja($celeste);
     color: $tinta;
     font-weight: 700;
     z-index: 10;

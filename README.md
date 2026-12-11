@@ -29,7 +29,7 @@ El resultado queda en `dist/` (abre `dist/index.html`). Al hacer push a `main`, 
 scss/      parciales del framework      ->  dist/css/estilos.css
            (SassDoc)                    ->  dist/docs/
 js/        JavaScript de cada página    ->  dist/js/
-img/       escudo y favicon             ->  dist/img/
+img/       logotipo y favicon             ->  dist/img/
 vendors/   normalize.css (reseteo)      ->  dentro de estilos.css
            FontAwesome (npm)            ->  dist/vendors/fontawesome/
 servidor/  PHP del formulario           ->  dist/servidor/

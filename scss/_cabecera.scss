@@ -22,12 +22,12 @@
         text-decoration: none;
 
         &:hover {
-            color: $ocre;
+            color: $celeste;
         }
     }
 
     i {
-        color: $ocre;
+        color: $celeste;
         margin-right: wa-espacio(0.75);
     }
 
@@ -68,10 +68,10 @@
         color: $tinta;
     }
 
-    &__escudo {
+    &__logo {
         flex-shrink: 0;
-        width: 56px;
-        height: 56px;
+        width: auto;
+        height: 54px;
     }
 
     &__texto {
@@ -84,7 +84,7 @@
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: $verde;
+        color: $azul;
     }
 
     &__nombre {

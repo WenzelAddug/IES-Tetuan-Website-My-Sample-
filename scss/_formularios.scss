@@ -16,8 +16,8 @@
     @include transicion(border-color);
 
     &:focus {
-        border-color: $verde;
-        outline: 3px solid rgba($verde, 0.2);
+        border-color: $azul;
+        outline: 3px solid rgba($azul, 0.2);
         outline-offset: 0;
     }
 }
@@ -79,7 +79,7 @@
         margin-top: 0.3rem;
         width: 1.1rem;
         height: 1.1rem;
-        accent-color: $verde;
+        accent-color: $azul;
     }
 }
 

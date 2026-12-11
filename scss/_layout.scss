@@ -14,8 +14,8 @@
         background-color: $blanco;
     }
 
-    &--verde {
-        background-color: $verde;
+    &--azul {
+        background-color: $azul;
         color: $blanco;
 
         h2,
@@ -24,11 +24,11 @@
         }
 
         a {
-            color: $ocre;
+            color: $celeste;
         }
     }
 
-    // Título de sección con su raya ocre
+    // Título de sección con su raya azul claro
     &__titulo {
         margin-top: 0;
         @include subrayado;
@@ -85,8 +85,8 @@
 // Cabecera de las páginas interiores
 .cabecera-pagina {
     padding: wa-espacio(7) 0 wa-espacio(6);
-    background-color: wa-suave($verde, 90%);
-    border-bottom: 1px solid wa-suave($verde, 70%);
+    background-color: wa-suave($nude, 45%);
+    border-bottom: 1px solid $nude;
 
     h1 {
         margin: wa-espacio(1) 0 0;

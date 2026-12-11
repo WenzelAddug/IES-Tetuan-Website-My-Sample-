@@ -20,7 +20,7 @@
 }
 
 // Colores de texto
-@each $nombre, $color in (verde: $verde, ocre: $ocre, gris: $gris) {
+@each $nombre, $color in (azul: $azul, celeste: $celeste, gris: $gris) {
     .color-#{$nombre} {
         color: $color;
     }
