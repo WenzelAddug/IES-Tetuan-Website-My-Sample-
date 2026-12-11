@@ -2,6 +2,8 @@
 
 Web del IES Tetuán de las Victorias hecha para 2º DAW con **mi propio framework Sass**, un **workflow de Gulp** y la documentación generada con **SassDoc**. Los datos del centro salen de la web oficial ([new.iestetuan.es](https://new.iestetuan.es/)). No es la web oficial del instituto.
 
+**Ver la web:** [wenzeladdug.github.io/IES-Tetuan-Website-My-Sample-](https://wenzeladdug.github.io/IES-Tetuan-Website-My-Sample-/)
+
 ## Páginas
 
 | Página | Qué tiene |
