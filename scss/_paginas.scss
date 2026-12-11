@@ -1,0 +1,268 @@
+//// Páginas interiores copiadas de la web oficial: texto, galerías,
+//// listas de documentos PDF, empresas y menú lateral
+//// @group paginas
+//// @author Wenzel Addug
+
+/// Columnas de la galería según el ancho (mapa: punto de ruptura => columnas)
+/// @type Map
+$galeria-columnas: (
+    $movil: 2,
+    $escritorio: 3,
+);
+
+// Bloque de texto largo: líneas no muy anchas para leer mejor
+.texto {
+    min-width: 0;
+
+    > p,
+    > ul,
+    > ol {
+        max-width: 72ch;
+    }
+
+    h2 {
+        margin-top: wa-espacio(5);
+        color: $azul;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3,
+    h4 {
+        margin-top: wa-espacio(4);
+        color: $azul-medio;
+    }
+
+    .destacado {
+        font-size: 1.2rem;
+        padding-left: wa-espacio(2);
+        border-left: 4px solid $celeste;
+    }
+
+    .fuente {
+        margin-top: wa-espacio(6);
+        padding-top: wa-espacio(2);
+        border-top: 1px solid $nude;
+        font-size: 0.9rem;
+        color: $gris;
+    }
+}
+
+// Galería de fotos: las columnas salen de un @each sobre el mapa
+.galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: wa-espacio(2);
+    margin: wa-espacio(3) 0 wa-espacio(4);
+
+    @each $ancho, $cols in $galeria-columnas {
+        @media #{$medio} and (min-width: $ancho) {
+            grid-template-columns: repeat($cols, 1fr);
+        }
+    }
+
+    &--2 {
+        @media #{$medio} and (min-width: $escritorio) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &__foto {
+        margin: 0;
+
+        img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: $radio;
+            @include sombra(1);
+        }
+    }
+}
+
+// Imágenes que no deben ocupar todo el ancho
+.figura--pequena img {
+    max-width: 22rem;
+}
+
+.figura--cartel img {
+    max-width: 32rem;
+    margin: 0 auto;
+}
+
+// Lista de documentos PDF
+.lista-docs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 wa-espacio(3);
+
+    li {
+        margin-bottom: wa-espacio(1);
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: wa-espacio(1.5);
+        padding: wa-espacio(1.5) wa-espacio(2);
+        @include caja($blanco, 1px solid rgba($tinta, 0.1));
+        color: $tinta;
+        text-decoration: none;
+        font-weight: 600;
+        @include transicion(border-color);
+
+        &:hover,
+        &:focus {
+            border-color: $azul-medio;
+            color: $azul-medio;
+        }
+    }
+
+    i {
+        color: hsl(4, 62%, 46%);
+        font-size: 1.3rem;
+    }
+
+    // Dentro de una lista numerada va más pegada
+    ol & {
+        margin-top: wa-espacio(1);
+    }
+}
+
+// Empresas colaboradoras: etiquetas en varias columnas
+.lista-empresas {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 wa-espacio(3);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: wa-espacio(1);
+
+    li {
+        padding: wa-espacio(1) wa-espacio(1.5);
+        background-color: $beige;
+        border-left: 3px solid $celeste;
+        border-radius: $radio;
+        font-size: 0.95rem;
+    }
+}
+
+// Correos de contacto
+.lista-correos {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: wa-espacio(1.5);
+
+    @media #{$medio} and (min-width: $tablet) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 2rem 1fr;
+        padding: wa-espacio(1.5) wa-espacio(2);
+        @include caja($blanco, 1px solid rgba($tinta, 0.08));
+    }
+
+    i {
+        grid-row: span 2;
+        color: $azul-medio;
+        font-size: 1.2rem;
+        padding-top: 0.2rem;
+    }
+
+    &__quien {
+        font-weight: 700;
+    }
+
+    a {
+        overflow-wrap: anywhere;
+    }
+}
+
+// Pasos numerados (trámites)
+.lista-pasos {
+    padding-left: wa-espacio(3);
+
+    > li {
+        margin-bottom: wa-espacio(2);
+        padding-left: wa-espacio(1);
+    }
+}
+
+// Tarjeta que es entera un enlace (ciclos de cada familia)
+.tarjeta--enlace {
+    color: $tinta;
+    text-decoration: none;
+
+    &:hover .tarjeta__titulo,
+    &:focus .tarjeta__titulo {
+        color: $azul-medio;
+        text-decoration: underline;
+    }
+}
+
+// Fila del descanso en el horario
+.fila-descanso td {
+    background-color: $beige;
+    font-weight: 700;
+}
+
+// Menú lateral con las páginas de la misma sección
+.lateral {
+    align-self: start;
+
+    @media #{$medio} and (min-width: $escritorio) {
+        position: sticky;
+        top: wa-espacio(2);
+    }
+
+    &__titulo {
+        margin: 0 0 wa-espacio(1);
+        font-size: 1.1rem;
+        color: $azul;
+    }
+
+    &__lista {
+        list-style: none;
+        margin: 0;
+        padding: wa-espacio(1) 0;
+        @include caja($blanco, 1px solid rgba($tinta, 0.08));
+
+        a {
+            display: block;
+            padding: wa-espacio(1) wa-espacio(2);
+            color: $tinta;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+
+            &:hover,
+            &:focus {
+                background-color: $beige;
+            }
+
+            &[aria-current="page"] {
+                border-left-color: $azul-medio;
+                background-color: wa-suave($celeste, 70%);
+                font-weight: 700;
+            }
+        }
+    }
+
+    &__grupo {
+        padding: wa-espacio(1.5) wa-espacio(2) wa-espacio(0.5);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: $azul-medio;
+    }
+}
+
+// Estas listas sí pueden usar todo el ancho del texto
+.texto > .lista-empresas,
+.texto > .lista-correos {
+    max-width: none;
+}

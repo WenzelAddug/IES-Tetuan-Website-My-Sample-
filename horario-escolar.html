@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Horas de clase y descanso, de lunes a viernes.">
+    <meta name="author" content="Wenzel Addug">
+    <title>Horario escolar | IES Tetuán de las Victorias</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="barra-contacto">
+        <div class="contenedor">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+34913147650">91 314 76 50</a></span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ies.tetuan.madrid@educa.madrid.org">ies.tetuan.madrid@educa.madrid.org</a></span>
+            <span class="barra-contacto__horario"><i class="fa-solid fa-clock" aria-hidden="true"></i>Secretaría: lunes a viernes, de 10:00 a 13:00</span>
+        </div>
+    </div>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="marca" href="index.html">
+                <img class="marca__logo" src="img/logo-ies-tetuan.png" alt="Logotipo del IES Tetuán de las Victorias" width="99" height="54">
+                <span class="marca__texto">
+                    <span class="marca__tipo">Instituto de Educación Secundaria</span>
+                    <span class="marca__nombre">IES Tetuán de las Victorias</span>
+                </span>
+            </a>
+            <p class="cabecera__lema">Formación Profesional pública en Madrid desde 1933</p>
+        </div>
+    </header>
+
+    <nav class="menu" aria-label="Menú principal">
+        <div class="contenedor">
+            <button class="menu__boton" id="boton-menu" type="button" aria-expanded="false" aria-controls="lista-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i> Menú
+            </button>
+            <ul class="menu__lista" id="lista-menu">
+                <li class="menu__item"><a class="menu__enlace" href="index.html">Inicio</a></li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-1">Sobre nosotros <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-1">
+                        <li><a class="submenu__enlace" href="centro.html">El centro en resumen</a></li>
+                        <li><a class="submenu__enlace" href="historia.html">Historia</a></li>
+                        <li><a class="submenu__enlace" href="valores.html">Valores Tetuán</a></li>
+                        <li><a class="submenu__enlace" href="informacion-contacto.html">Información de contacto</a></li>
+                        <li><a class="submenu__enlace" href="localizacion.html">Localización</a></li>
+                        <li><a class="submenu__enlace" href="premios.html">Premios</a></li>
+                        <li><a class="submenu__enlace" href="certificaciones.html">Certificaciones</a></li>
+                        <li><a class="submenu__enlace" href="videos-fotos.html">Vídeos y fotos</a></li>
+                        <li><a class="submenu__enlace" href="documentos.html">Documentos institucionales</a></li>
+                        <li><a class="submenu__enlace" href="https://new.iestetuan.es/wp-content/uploads/2026/05/DECALOGO-PROTECCION-DE-DATOS-AMBITO-EDUCATIVO-v1.1.pdf" target="_blank" rel="noopener">Decálogo de buenas prácticas (PDF) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="solo-lector"> (se abre en otra pestaña)</span></a></li>
+                    </ul>
+                </li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar activo" type="button" aria-expanded="false" aria-controls="submenu-2">Organización <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu submenu--ancho" id="submenu-2">
+                        <li><a class="submenu__enlace" href="direccion.html">Dirección</a></li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Jefatura de Estudios</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="https://new.iestetuan.es/aula-virtual-jefatura/" target="_blank" rel="noopener">Aula Virtual Jefatura <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="solo-lector"> (se abre en otra pestaña)</span></a></li>
+                                <li><a class="submenu__enlace" href="horario-escolar.html" aria-current="page">Horario escolar</a></li>
+                                <li><a class="submenu__enlace" href="aulas-grupos.html">Aulas, grupos y horarios</a></li>
+                                <li><a class="submenu__enlace" href="calendario-examenes.html">Calendario de exámenes</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Departamentos didácticos</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="fol.html">Formación y Orientación Laboral</a></li>
+                                <li><a class="submenu__enlace" href="idiomas.html">Idiomas</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Departamentos de familia profesional</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="administracion-gestion.html">Administración y Gestión</a></li>
+                                <li><a class="submenu__enlace" href="informatica-comunicaciones.html">Informática y Comunicaciones</a></li>
+                                <li><a class="submenu__enlace" href="hosteleria-turismo.html">Hostelería y Turismo</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Otros departamentos</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="orientacion.html">Orientación</a></li>
+                                <li><a class="submenu__enlace" href="novedades.html">Novedades</a></li>
+                                <li><a class="submenu__enlace" href="aula-emprendimiento.html">Aula Emprendimiento</a></li>
+                                <li><a class="submenu__enlace" href="bolsa-empleo.html">Bolsa de Empleo</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu__item"><a class="menu__enlace" href="ensenanzas.html">Enseñanzas</a></li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-3">Secretaría <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-3">
+                        <li><a class="submenu__enlace" href="tramites.html">Trámites y documentación</a></li>
+                        <li><a class="submenu__enlace" href="admision.html">Admisión de alumnos</a></li>
+                        <li><a class="submenu__enlace" href="matriculacion.html">Matriculación</a></li>
+                        <li><a class="submenu__enlace" href="titulos.html">Tramitación de títulos</a></li>
+                        <li><a class="submenu__enlace" href="convalidaciones.html">Convalidaciones</a></li>
+                        <li><a class="submenu__enlace" href="secretaria.html">Calcula tu certificado</a></li>
+                    </ul>
+                </li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-4">Proyectos <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-4">
+                        <li><a class="submenu__enlace" href="sostenibilidad.html">Sostenibilidad ISO 14001</a></li>
+                        <li><a class="submenu__enlace" href="espacio-escucha.html">Proyecto Espacio Escucha</a></li>
+                        <li><a class="submenu__enlace" href="tetuanteca.html">TetuánTeca</a></li>
+                        <li><a class="submenu__enlace" href="aws-academy.html">AWS Academy</a></li>
+                    </ul>
+                </li>
+                <li class="menu__item"><a class="menu__enlace" href="erasmus.html">Erasmus+</a></li>
+                <li class="menu__item"><a class="menu__enlace" href="noticias.html">Noticias</a></li>
+                <li class="menu__item"><a class="menu__enlace" href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenido">
+
+        <div class="cabecera-pagina">
+            <div class="contenedor">
+                <nav class="migas" aria-label="Estás en">
+                    <ol>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li>Organización</li>
+                        <li aria-current="page">Horario escolar</li>
+                    </ol>
+                </nav>
+                <h1>Horario escolar</h1>
+                <p>Horas de clase y descanso, de lunes a viernes.</p>
+            </div>
+        </div>
+
+        <section class="seccion">
+            <div class="contenedor con-lateral">
+                <article class="texto">
+                    <h2>HORARIO</h2>
+                    <p>IES TETUÁN DE LAS VICTORIAS</p>
+                    <div class="tabla-envoltura"><table class="tabla"><thead><tr><th scope="col">HORAS</th><th scope="col">LUNES A VIERNES</th></tr></thead><tbody><tr><td>08:30 a 09:25</td><td>1ª hora</td></tr><tr><td>09:25 a 10:20</td><td>2ª hora</td></tr><tr><td>10:20 a 11:10</td><td>3ª hora</td></tr><tr class="fila-descanso"><td>11:10 a 11:40</td><td>DESCANSO</td></tr><tr><td>11:40 a 12:30</td><td>4ª hora</td></tr><tr><td>12:30 a 13:25</td><td>5ª hora</td></tr><tr><td>13:25 a 14:20</td><td>6ª hora</td></tr></tbody></table></div>
+                    <p class="fuente">Información copiada de la <a href="https://new.iestetuan.es/horario-escolar/" target="_blank" rel="noopener">web oficial del centro</a>.</p>
+                </article>
+                <aside class="lateral">
+                    <nav aria-label="Organización">
+                        <h2 class="lateral__titulo">Organización</h2>
+                        <ul class="lateral__lista">
+                            <li><a href="direccion.html">Dirección</a></li>
+                            <li class="lateral__grupo">Jefatura de Estudios</li>
+                            <li><a href="https://new.iestetuan.es/aula-virtual-jefatura/" target="_blank" rel="noopener">Aula Virtual Jefatura</a></li>
+                            <li><a href="horario-escolar.html" aria-current="page">Horario escolar</a></li>
+                            <li><a href="aulas-grupos.html">Aulas, grupos y horarios</a></li>
+                            <li><a href="calendario-examenes.html">Calendario de exámenes</a></li>
+                            <li class="lateral__grupo">Departamentos didácticos</li>
+                            <li><a href="fol.html">Formación y Orientación Laboral</a></li>
+                            <li><a href="idiomas.html">Idiomas</a></li>
+                            <li class="lateral__grupo">Departamentos de familia profesional</li>
+                            <li><a href="administracion-gestion.html">Administración y Gestión</a></li>
+                            <li><a href="informatica-comunicaciones.html">Informática y Comunicaciones</a></li>
+                            <li><a href="hosteleria-turismo.html">Hostelería y Turismo</a></li>
+                            <li class="lateral__grupo">Otros departamentos</li>
+                            <li><a href="orientacion.html">Orientación</a></li>
+                            <li><a href="novedades.html">Novedades</a></li>
+                            <li><a href="aula-emprendimiento.html">Aula Emprendimiento</a></li>
+                            <li><a href="bolsa-empleo.html">Bolsa de Empleo</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="fila">
+                <div class="col-t-6 col-e-4">
+                    <h2>IES Tetuán de las Victorias</h2>
+                    <address>
+                        C/ Vía Límite, 14<br>
+                        28029 Madrid<br>
+                        Tel. <a href="tel:+34913147650">91 314 76 50</a> / <a href="tel:+34913146706">91 314 67 06</a><br>
+                        <a href="mailto:ies.tetuan.madrid@educa.madrid.org">ies.tetuan.madrid@educa.madrid.org</a>
+                    </address>
+                </div>
+                <div class="col-t-6 col-e-4">
+                    <h2>La web</h2>
+                    <ul>
+                        <li><a href="historia.html">Historia</a></li>
+                        <li><a href="ensenanzas.html">Enseñanzas</a></li>
+                        <li><a href="tramites.html">Trámites y documentación</a></li>
+                        <li><a href="informacion-contacto.html">Información de contacto</a></li>
+                        <li><a href="localizacion.html">Cómo llegar</a></li>
+                        <li><a href="erasmus.html">Erasmus+</a></li>
+                    </ul>
+                </div>
+                <div class="col-t-12 col-e-4">
+                    <h2>Enlaces</h2>
+                    <ul>
+                        <li><a href="https://new.iestetuan.es/">Web oficial del centro</a></li>
+                        <li><a href="https://aulavirtual35.educa.madrid.org/ies.tetuan.madrid/">Aula Virtual</a></li>
+                        <li><a href="https://new.iestetuan.es/podcast/">Podcast: Experiencia Tetuán</a></li>
+                        <li><a href="https://new.iestetuan.es/recorrido-virtual-por-el-tetuan/">Recorrido virtual</a></li>
+                        <li><a href="docs/index.html">Documentación del framework (SassDoc)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="redes">
+                <h2 class="solo-lector">Redes sociales</h2>
+                <ul class="redes__lista">
+                    <li><a class="redes__enlace" href="https://es-la.facebook.com/IesTetuanDeLasVictorias" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://x.com/iestetuan" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://www.instagram.com/iestetuan/" target="_blank" rel="noopener" aria-label="Instagram del instituto"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://www.youtube.com/channel/UCMreRodsUP8gN9JCkvBsjYA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                </ul>
+                <p class="redes__extra">Informática también está en Instagram: <a href="https://www.instagram.com/tetuinfo" target="_blank" rel="noopener">@tetuinfo</a></p>
+            </div>
+            <div class="pie__legal">
+                <p>Proyecto de clase de 2º DAW hecho por Wenzel Addug. No es la web oficial del IES Tetuán de las Victorias: los datos vienen de <a href="https://new.iestetuan.es/">new.iestetuan.es</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/menu.js"></script>
+</body>
+
+</html>

@@ -13,6 +13,17 @@ Web del IES Tetuán de las Victorias hecha para 2º DAW con **mi propio framewor
 | `noticias.html` | Noticias con filtro por categoría |
 | `contacto.html` | Formulario validado con JavaScript y procesado con PHP |
 
+El menú tiene los mismos desplegables que la web oficial. Cada página copia el texto, las fotos y los PDF de su página en new.iestetuan.es:
+
+| Menú | Páginas |
+| --- | --- |
+| Sobre nosotros | `historia`, `valores`, `informacion-contacto`, `localizacion`, `premios`, `certificaciones`, `videos-fotos`, `documentos` (+ decálogo en PDF) |
+| Organización | `direccion`, `horario-escolar`, `aulas-grupos`, `calendario-examenes`, `fol`, `idiomas`, `administracion-gestion`, `informatica-comunicaciones`, `hosteleria-turismo`, `orientacion`, `novedades`, `aula-emprendimiento`, `bolsa-empleo` |
+| Enseñanzas | una página por ciclo con su plan de estudios: `ciclo-daw`, `ciclo-dam`, `ciclo-asir`, `ciclo-smr`, `ciclo-io`, `ciclo-afes`, `ciclo-ga`, `ciclo-avge`, `ciclo-giat` |
+| Secretaría | `tramites`, `admision`, `matriculacion`, `titulos`, `convalidaciones` |
+| Proyectos | `sostenibilidad`, `espacio-escucha`, `tetuanteca`, `aws-academy` |
+| Erasmus+ | `erasmus` |
+
 ## Cómo se compila
 
 ```bash
@@ -29,13 +40,13 @@ El resultado queda en `dist/` (abre `dist/index.html`). Al hacer push a `main`, 
 scss/      parciales del framework      ->  dist/css/estilos.css
            (SassDoc)                    ->  dist/docs/
 js/        JavaScript de cada página    ->  dist/js/
-img/       logotipo, favicon y logos de las empresas colaboradoras ->  dist/img/
+img/       logotipo, logos de empresas y fotos (centro/, ciclos/, departamentos/, proyectos/) ->  dist/img/
 vendors/   normalize.css (reseteo)      ->  dentro de estilos.css
            FontAwesome (npm)            ->  dist/vendors/fontawesome/
 servidor/  PHP del formulario           ->  dist/servidor/
 ```
 
-Partes del framework: reseteo, FontAwesome, elementos generales (`_base`), layout de 12 columnas, tablas, listas, imágenes, formularios y menú. Además: botones, tarjetas, avisos, cabecera, portada, pie y utilidades.
+Partes del framework: reseteo, FontAwesome, elementos generales (`_base`), layout de 12 columnas, tablas, listas, imágenes, formularios y menú. Además: botones, tarjetas, avisos, cabecera, portada, colaboradoras, páginas interiores (`_paginas`: galerías, listas de PDF, empresas y menú lateral), pie y utilidades.
 
 ## Sass que uso (temas SASS I–V)
 
@@ -53,6 +64,8 @@ Partes del framework: reseteo, FontAwesome, elementos generales (`_base`), layou
 ## JavaScript (DWEC)
 
 Funciones, arrays, `Set`, clases (`Noticia`), `Date`, expresiones regulares para validar, BOM (`window.onload`, `location`) y DOM (`getElementById`, `getElementsByTagName`, `innerHTML`, `className`, `style`, eventos `onclick` / `onsubmit`).
+
+`menu.js` abre el menú del móvil y los submenús desplegables (`getElementsByClassName`, `aria-expanded`, `onkeydown` para cerrar con Escape). En el escritorio los submenús también se abren con `:hover` y `:focus-within`, así funcionan sin JavaScript.
 
 ## PHP (DWES)
 

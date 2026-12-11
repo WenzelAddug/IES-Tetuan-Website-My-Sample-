@@ -40,12 +40,28 @@
 
         @media #{$medio} and (min-width: $escritorio) {
             display: flex;
+            flex-wrap: wrap;
             padding: 0;
         }
     }
 
+    // Cada opción del menú principal (el desplegable se coloca respecto a ella)
+    &__item {
+        position: relative;
+    }
+
     &__enlace {
         display: block;
+        width: 100%;
+        background: none;
+        border: 0;
+        text-align: left;
+        font: {
+            family: inherit;
+            size: 1rem;
+        }
+        line-height: inherit;
+        cursor: pointer;
         padding: wa-espacio(1.5) wa-espacio(3);
         color: $blanco;
         text-decoration: none;
@@ -59,8 +75,9 @@
             background-color: darken($azul, 6%);
         }
 
-        // Página actual
-        &[aria-current="page"] {
+        // Página actual (o un desplegable que la contiene)
+        &[aria-current="page"],
+        &.activo {
             border-left-color: $celeste;
             background-color: darken($azul, 6%);
         }
@@ -70,8 +87,133 @@
             border-left: 0;
             border-bottom: 4px solid transparent;
 
-            &[aria-current="page"] {
+            &[aria-current="page"],
+            &.activo {
                 border-bottom-color: $celeste;
+            }
+        }
+    }
+
+    // Flecha de los botones que abren un submenú
+    &__desplegar {
+        i {
+            margin-left: wa-espacio(0.5);
+            font-size: 0.75em;
+            @include transicion(transform);
+        }
+
+        &[aria-expanded="true"] i {
+            @include transformar(rotate(180deg));
+        }
+    }
+}
+
+//// Submenús desplegables. En el móvil se abren dentro de la lista; en
+//// el escritorio flotan debajo del botón. menu.js pone la clase "abierto"
+//// en el <ul> y también se abren con :hover y :focus-within sin JavaScript.
+.submenu {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: wa-espacio(1) 0;
+    background-color: darken($azul, 4%);
+
+    // menu.js le pone la clase "abierto"
+    &.abierto {
+        display: block;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__enlace {
+        display: block;
+        padding: wa-espacio(1) wa-espacio(3) wa-espacio(1) wa-espacio(5);
+        color: $blanco;
+        text-decoration: none;
+        @include transicion(background-color);
+
+        i {
+            font-size: 0.7em;
+            margin-left: wa-espacio(0.5);
+            opacity: 0.7;
+        }
+
+        &:hover,
+        &:focus {
+            color: $tinta;
+            background-color: $celeste;
+        }
+
+        &[aria-current="page"] {
+            color: $tinta;
+            background-color: $beige;
+            font-weight: 700;
+        }
+    }
+
+    &__titulo {
+        display: block;
+        padding: wa-espacio(1.5) wa-espacio(3) wa-espacio(0.5) wa-espacio(5);
+        color: $celeste;
+        font: {
+            size: 0.8rem;
+            weight: 700;
+        }
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    @media #{$medio} and (min-width: $escritorio) {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 50;
+        min-width: 17rem;
+        padding: wa-espacio(1.5) 0;
+        background-color: $blanco;
+        border-top: 4px solid $celeste;
+        border-radius: 0 0 $radio $radio;
+        @include sombra(3);
+
+        .menu__item:hover > &,
+        .menu__item:focus-within > & {
+            display: block;
+        }
+
+        &__enlace {
+            padding: wa-espacio(1) wa-espacio(3);
+            color: $tinta;
+
+            &:hover,
+            &:focus {
+                color: $tinta;
+                background-color: wa-suave($celeste, 55%);
+            }
+        }
+
+        &__titulo {
+            padding: wa-espacio(1) wa-espacio(3) wa-espacio(0.5);
+            color: $azul-medio;
+        }
+
+        // Organización tiene grupos: van en dos columnas
+        &--ancho {
+            width: 36rem;
+
+            &.abierto,
+            .menu__item:hover > &,
+            .menu__item:focus-within > & {
+                display: block;
+                columns: 2;
+                column-gap: 0;
+            }
+
+            > li {
+                break-inside: avoid;
             }
         }
     }
