@@ -4,6 +4,8 @@ Web del IES Tetuán de las Victorias hecha para 2º DAW con **mi propio framewor
 
 **Ver la web:** [wenzeladdug.github.io/IES-Tetuan-Website-My-Sample-](https://wenzeladdug.github.io/IES-Tetuan-Website-My-Sample-/)
 
+> **Proyecto en marcha:** poco a poco iré añadiendo o cambiando cosas según lo que vayamos aprendiendo en clase día a día.
+
 ## Páginas
 
 | Página | Qué tiene |
