@@ -7,13 +7,13 @@ Web del IES Tetuán de las Victorias hecha para 2º DAW con **mi propio framewor
 | Página | Qué tiene |
 | --- | --- |
 | `index.html` | Portada, accesos rápidos, familias, cifras, noticias, destacados y empresas colaboradoras |
-| `centro.html` | Historia, valores, premios, proyectos y ubicación (Google Maps) |
-| `ensenanzas.html` | Tabla de los 9 ciclos con filtro por familia |
-| `secretaria.html` | Horario, certificados (con calculadora de fecha), trámites |
-| `noticias.html` | Noticias con filtro por categoría |
-| `contacto.html` | Formulario validado con JavaScript y procesado con PHP |
+| `paginas/centro.html` | Historia, valores, premios, proyectos y ubicación (Google Maps) |
+| `paginas/ensenanzas.html` | Tabla de los 9 ciclos con filtro por familia |
+| `paginas/secretaria.html` | Horario, certificados (con calculadora de fecha), trámites |
+| `paginas/noticias.html` | Noticias con filtro por categoría |
+| `paginas/contacto.html` | Formulario validado con JavaScript y procesado con PHP |
 
-El menú tiene los mismos desplegables que la web oficial. Cada página copia el texto, las fotos y los PDF de su página en new.iestetuan.es:
+La portada (`index.html`) está en la raíz y el resto de páginas en la carpeta `paginas/`. El menú tiene los mismos desplegables que la web oficial. Cada página copia el texto, las fotos y los PDF de su página en new.iestetuan.es:
 
 | Menú | Páginas |
 | --- | --- |
@@ -76,7 +76,7 @@ El proyecto también usa lo que aprendí en primero, con los datos reales del ce
 | Bases de Datos (MySQL) | `bd/` | `01_esquema.sql` (tablas, claves, `CHECK`, N:M), `02_datos.sql` (3 familias, 9 ciclos, 53 módulos de ASIR/DAM/DAW y 131 empresas), `03_consultas.sql` (JOIN, GROUP BY, HAVING, subconsultas, vistas), `04_programacion.sql` (función, procedimientos con cursor y `SIGNAL`, triggers de auditoría), `05_usuarios.sql` (usuarios y `GRANT`) |
 | Programación (Java) | `java/gestor-tetuan/` | Menú de consola con clases (`Ciclo`, `Modulo`, `Empresa`, enum `Grado`), `ArrayList`, interfaces `Comparable`, excepciones, JDBC con `PreparedStatement` y `CallableStatement` (patrón DAO) |
 | Entornos de Desarrollo | `java/gestor-tetuan/src/test/` | Proyecto Maven y 31 pruebas con JUnit 5 (también parametrizadas) |
-| Lenguajes de Marcas | `xml/` | `ciclos.xml` (lo genera el programa en Java), `ciclos.xsd` (tipos, patrones, enumeraciones, `unique`) y `ciclos.xsl` (XSLT con `key`, `sort`, `choose`, `sum`) que da la página `ciclos-xml.html` |
+| Lenguajes de Marcas | `xml/` | `ciclos.xml` (lo genera el programa en Java), `ciclos.xsd` (tipos, patrones, enumeraciones, `unique`) y `ciclos.xsl` (XSLT con `key`, `sort`, `choose`, `sum`) que da la página `paginas/ciclos-xml.html` |
 | Sistemas Informáticos (Bash) | `scripts/` | `instalar-bd.sh` (crea la base de datos) y `copia-seguridad.sh` (copia con `mysqldump`, comprimida, con log y borrado de copias antiguas; se puede poner en `cron`) |
 
 ```bash
@@ -84,10 +84,10 @@ El proyecto también usa lo que aprendí en primero, con los datos reales del ce
 cd java/gestor-tetuan
 mvn test                                 # pruebas JUnit
 mvn compile exec:java                    # menú (datos de conexión en src/main/resources/bd.properties)
-xsltproc xml/ciclos.xsl xml/ciclos.xml > ciclos-xml.html   # desde la raíz, si cambias el XML
+xsltproc xml/ciclos.xsl xml/ciclos.xml > paginas/ciclos-xml.html   # desde la raíz, si cambias el XML
 ```
 
-Chrome ya no aplica XSLT al abrir un XML, por eso la página `ciclos-xml.html` se genera con `xsltproc` y se sube hecha.
+Chrome ya no aplica XSLT al abrir un XML, por eso la página `paginas/ciclos-xml.html` se genera con `xsltproc` y se sube hecha.
 
 ## PHP (DWES)
 

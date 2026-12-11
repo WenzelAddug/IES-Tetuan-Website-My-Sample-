@@ -37,7 +37,7 @@ function cabeceraHtml($titulo)
 
 function pieHtml()
 {
-    echo '        <p class="mt-4"><a class="boton--azul" href="../contacto.html">Volver al formulario</a> <a class="boton" href="../index.html">Ir al inicio</a></p>
+    echo '        <p class="mt-4"><a class="boton--azul" href="../paginas/contacto.html">Volver al formulario</a> <a class="boton" href="../index.html">Ir al inicio</a></p>
     </div>
 </main>
 </body>

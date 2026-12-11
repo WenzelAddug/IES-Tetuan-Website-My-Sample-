@@ -1,6 +1,14 @@
 // Datos de las noticias. Cada noticia es un objeto de la clase Noticia (UT5).
 // Wenzel Addug - 2º DAW
 
+// Las páginas de la carpeta paginas/ tienen que subir un nivel para llegar a img/
+function rutaRaiz() {
+    if (window.location.pathname.indexOf("/paginas/") != -1) {
+        return "../";
+    }
+    return "";
+}
+
 class Noticia {
     constructor(titulo, fecha, categoria, resumen, enlace, foto) {
         this.titulo = titulo;
@@ -30,7 +38,7 @@ class Noticia {
     tarjeta(columnas) {
         return '<div class="' + columnas + '">' +
             '<article class="tarjeta">' +
-            '<img class="tarjeta__foto" src="img/noticias/' + this.foto + '" alt="" loading="lazy">' +
+            '<img class="tarjeta__foto" src="' + rutaRaiz() + 'img/noticias/' + this.foto + '" alt="" loading="lazy">' +
             '<div class="tarjeta__cuerpo">' +
             '<span class="tarjeta__etiqueta">' + this.categoria + '</span>' +
             '<h3 class="tarjeta__titulo">' + this.titulo + '</h3>' +

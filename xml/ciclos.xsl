@@ -18,23 +18,23 @@
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
                 <title>Ciclos en XML | <xsl:value-of select="@centro"/></title>
-                <link rel="icon" href="img/favicon.png" type="image/png"/>
-                <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css"/>
-                <link rel="stylesheet" href="css/estilos.css"/>
+                <link rel="icon" href="../img/favicon.png" type="image/png"/>
+                <link rel="stylesheet" href="../vendors/fontawesome/css/all.min.css"/>
+                <link rel="stylesheet" href="../css/estilos.css"/>
             </head>
             <body>
                 <div class="cabecera-pagina">
                     <div class="contenedor">
                         <nav class="migas" aria-label="Estás en">
                             <ol>
-                                <li><a href="index.html">Inicio</a></li>
+                                <li><a href="../index.html">Inicio</a></li>
                                 <li><a href="ensenanzas.html">Enseñanzas</a></li>
                                 <li aria-current="page">Ciclos en XML</li>
                             </ol>
                         </nav>
                         <h1>Ciclos en XML</h1>
                         <p>
-                            Esta página es el fichero <a href="xml/ciclos.xml"><code>ciclos.xml</code></a> transformado con <a href="xml/ciclos.xsl"><code>ciclos.xsl</code></a>.
+                            Esta página es el fichero <a href="../xml/ciclos.xml"><code>ciclos.xml</code></a> transformado con <a href="../xml/ciclos.xsl"><code>ciclos.xsl</code></a>.
                             Hay <xsl:value-of select="count(ciclo)"/> ciclos y
                             <xsl:value-of select="count(ciclo/modulos/modulo)"/> módulos guardados.
                         </p>

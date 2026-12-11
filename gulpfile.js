@@ -2,7 +2,7 @@
 //
 //   BORRAR -> GENERAR CSS + GENERAR DOCS (en paralelo) -> MOVER
 //
-// Origen: scss/ js/ img/ vendors/ *.html   ->   Resultado: dist/
+// Origen: scss/ js/ img/ vendors/ index.html paginas/   ->   Resultado: dist/
 
 const { src, dest, series, parallel, watch } = require("gulp");
 const sass = require("gulp-sass")(require("sass"));
@@ -28,7 +28,12 @@ function generar_docs() {
 
 // 4. MOVER el resto de ficheros a la carpeta destino
 function mover_html() {
-    return src("*.html").pipe(dest("dist"));
+    return src("index.html").pipe(dest("dist"));
+}
+
+// El resto de páginas van en su carpeta
+function mover_paginas() {
+    return src("paginas/*.html").pipe(dest("dist/paginas"));
 }
 
 function mover_js() {
@@ -58,14 +63,15 @@ function mover_iconos_fuentes() {
     return src("node_modules/@fortawesome/fontawesome-free/webfonts/*", { encoding: false }).pipe(dest("dist/vendors/fontawesome/webfonts"));
 }
 
-const mover = parallel(mover_html, mover_js, mover_img, mover_php, mover_xml, mover_iconos_css, mover_iconos_fuentes);
+const mover = parallel(mover_html, mover_paginas, mover_js, mover_img, mover_php, mover_xml, mover_iconos_css, mover_iconos_fuentes);
 
 // 5. SUBIR: lo hace GitHub Actions (.github/workflows/pages.yml) al hacer push a main
 
 // Vigilar los cambios mientras trabajo
 function vigilar() {
     watch("scss/**/*.scss", generar_css);
-    watch("*.html", mover_html);
+    watch("index.html", mover_html);
+    watch("paginas/*.html", mover_paginas);
     watch("js/*.js", mover_js);
 }
 

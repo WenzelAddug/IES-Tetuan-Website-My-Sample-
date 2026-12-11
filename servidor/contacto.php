@@ -1,5 +1,5 @@
 <?php
-// Procesa el formulario de contacto.html (Tema 3: formularios en PHP)
+// Procesa el formulario de paginas/contacto.html (Tema 3: formularios en PHP)
 // Campos: nombre, email, telefono, asunto, mensaje, privacidad, web (trampa)
 
 session_start(); // Tema 5: sesiones
@@ -12,7 +12,7 @@ const SEGUNDOS_ENTRE_MENSAJES = 60;
 
 // Solo acepto POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../contacto.html");
+    header("Location: ../paginas/contacto.html");
     exit;
 }
 
