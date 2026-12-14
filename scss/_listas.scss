@@ -75,6 +75,49 @@
     }
 }
 
+// Premios: cada hito lleva el logo de quien dio el premio al lado
+.premio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: wa-espacio(1.5);
+
+    &__logo {
+        flex: 0 0 7.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 4.5rem;
+        padding: wa-espacio(1);
+        @include caja($blanco, 1px solid rgba($tinta, 0.08));
+        @include sombra(1);
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        // Sin logo: el trofeo en su lugar
+        &--icono {
+            color: $azul;
+            font-size: 1.8rem;
+        }
+    }
+
+    &__fuente {
+        display: block;
+        font-size: 0.85rem;
+        color: rgba($tinta, 0.7);
+    }
+
+    // En el móvil el logo va encima del texto; a partir de $movil, al lado
+    @media #{$medio} and (min-width: $movil) {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
 // Lista sin viñetas ni márgenes
 .lista-limpia {
     list-style: none;
