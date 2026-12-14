@@ -28,6 +28,11 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npx gulp
+      # Buscador de ciclos con Vue 3 (Ampliación de DWEC): Vite lo compila en dist/vue
+      - run: npm install
+        working-directory: vue/buscador-ciclos
+      - run: npm run build
+        working-directory: vue/buscador-ciclos
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

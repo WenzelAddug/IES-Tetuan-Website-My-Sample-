@@ -1,0 +1,129 @@
+//// Página de la guía de estilo: muestras de color, tipografía y espaciado
+//// @group guia
+//// @author Wenzel Addug
+
+/// Colores que enseña la guía. Con @each genero una clase .muestra--nombre por color,
+/// así la muestra sale siempre del color real de las variables.
+/// @type Map
+$guia-colores: (
+    "azul": $azul,
+    "azul-medio": $azul-medio,
+    "celeste": $celeste,
+    "tinta": $tinta,
+    "gris": $gris,
+    "nude": $nude,
+    "beige": $beige,
+    "blanco": $blanco,
+    "turismo": map-get($familias, "turismo"),
+    "exito": map-get($colores-aviso, "exito"),
+    "info": map-get($colores-aviso, "info"),
+    "atencion": map-get($colores-aviso, "atencion"),
+    "error": map-get($colores-aviso, "error")
+);
+
+.muestras,
+.texto > .muestras {
+    max-width: none;
+}
+
+.muestras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: wa-espacio(3);
+    margin: wa-espacio(3) 0 wa-espacio(5);
+    padding: 0;
+    list-style: none;
+}
+
+.muestra {
+    overflow: hidden;
+    background-color: $blanco;
+    border: 1px solid rgba($tinta, 0.12);
+    border-radius: $radio;
+
+    &__color {
+        display: flex;
+        align-items: flex-end;
+        height: 96px;
+        padding: wa-espacio(1.5);
+        font-weight: 700;
+    }
+
+    &__datos {
+        padding: wa-espacio(1.5) wa-espacio(2);
+        font-size: 0.92rem;
+
+        p {
+            margin: 0 0 wa-espacio(0.5);
+        }
+
+        code {
+            font-size: 0.85rem;
+        }
+    }
+}
+
+@each $nombre, $color in $guia-colores {
+    .muestra--#{$nombre} .muestra__color {
+        background-color: $color;
+        color: wa-texto-sobre($color);
+    }
+}
+
+// Etiqueta de contraste: pasa (AA) o no pasa
+.contraste {
+    display: inline-block;
+    padding: 0 wa-espacio(0.75);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    &--si {
+        background-color: wa-suave(map-get($colores-aviso, "exito"), 85%);
+        color: darken(map-get($colores-aviso, "exito"), 12%);
+    }
+
+    &--no {
+        background-color: wa-suave(map-get($colores-aviso, "error"), 85%);
+        color: darken(map-get($colores-aviso, "error"), 12%);
+    }
+}
+
+// Ejemplos de la jerarquía tipográfica dentro de la tabla
+.guia-ejemplo {
+    margin: 0;
+    color: $tinta;
+}
+
+// Fila de botones de ejemplo
+.guia-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: wa-espacio(2);
+    margin: wa-espacio(2) 0 wa-espacio(4);
+}
+
+// Regla para ver los puntos de ruptura
+.guia-rupturas {
+    display: flex;
+    margin: wa-espacio(2) 0 wa-espacio(4);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    span {
+        flex: 1;
+        padding: wa-espacio(1);
+        border-left: 3px solid $azul;
+        background-color: wa-suave($celeste, 55%);
+    }
+}
+
+// Ejemplos de títulos con la escala real (@each con asignación múltiple)
+$guia-titulos: (1: h1, 2: h2, 3: h3, 4: h4);
+
+@each $numero, $titulo in $guia-titulos {
+    .h-ejemplo-#{$numero} {
+        @include letra-titulo;
+        font-size: map-get($escala-titulos, $titulo);
+    }
+}

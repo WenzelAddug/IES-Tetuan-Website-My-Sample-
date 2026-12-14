@@ -27,6 +27,7 @@ La portada (`index.html`) está en la raíz y el resto de páginas en la carpeta
 | Secretaría | `tramites`, `admision`, `matriculacion`, `titulos`, `convalidaciones` |
 | Proyectos | `sostenibilidad`, `espacio-escucha`, `tetuanteca`, `aws-academy` |
 | Erasmus+ | `erasmus` |
+| Pie de página | `guia-estilo` (guía de estilo de la web) |
 
 ## Cómo se compila
 
@@ -34,6 +35,9 @@ La portada (`index.html`) está en la raíz y el resto de páginas en la carpeta
 npm install
 npx gulp          # borrar -> generar css + docs (en paralelo) -> mover
 npx gulp vigilar  # recompila mientras trabajo
+
+# el buscador de Vue (después de gulp, porque gulp borra dist/)
+cd vue/buscador-ciclos && npm install && npm run build   # -> dist/vue
 ```
 
 El resultado queda en `dist/` (abre `dist/index.html`). Al hacer push a `main`, GitHub Actions compila y publica `dist/` en GitHub Pages (el paso **subir** del workflow).
@@ -92,6 +96,29 @@ xsltproc xml/ciclos.xsl xml/ciclos.xml > paginas/ciclos-xml.html   # desde la ra
 ```
 
 Chrome ya no aplica XSLT al abrir un XML, por eso la página `paginas/ciclos-xml.html` se genera con `xsltproc` y se sube hecha.
+
+## Ampliación de DWEC: TypeScript y Vue 3
+
+Lo que llevamos de Ampliación (UD1 TypeScript, UD2 frameworks, UD3 componentes) está en `vue/buscador-ciclos/`: un **buscador de ciclos** hecho con Vue 3 y Vite (`npm create vue@latest`), publicado en `/vue/` de la web.
+
+| Parte | Dónde | Qué uso |
+| --- | --- | --- |
+| Datos en TypeScript | `src/datos/ciclos.ts`, `lista-ciclos.ts` | tipos `string`/`number`/`boolean`, tipos unión y literales (`Grado`, `Familia`, `Curso`), clases `Ciclo` y `Modulo` con constructor y métodos, genéricos (`filtrar<T>`, `primero<T>`), módulos con `import`/`export` |
+| Informe por consola | `src/datos/informe.ts` | se ejecuta sin compilar con `npm run informe` (`tsx`) |
+| Comprobar tipos | `tsconfig.json` | modo estricto de los apuntes: `strict`, `noImplicitAny`, `noEmitOnError`, `noUnusedLocals`; `npm run tipos` (`tsc`) |
+| Componentes | `src/components/` | `BaseButton` (control con `props` y `emits`), `FiltroFamilias` y `TarjetaCiclo` (contenedores que usan `BaseButton`), `CabeceraPortal` y `PiePagina` (estáticos), `PanelModulos` con `<script setup>` (Composition API) para compararlo con el resto (Options API) |
+| Componente padre | `src/App.vue` | `data`, `computed` y `methods`; los datos bajan por props y los avisos suben con `$emit` (con paquete: la familia elegida, el texto buscado o el ciclo) |
+| Estilos | `<style scoped>` + `src/assets/main.css` | colocación con Flexbox (`flex-wrap`, `gap`) y los colores de la guía de estilo como variables CSS |
+
+```bash
+cd vue/buscador-ciclos
+npm install
+npm run dev       # http://localhost:5173
+npm run tipos     # tsc en modo estricto
+npm run informe   # informe de los ciclos con tsx
+```
+
+De la parte de **Guías de estilo** y **Planificación de interfaces** sale la página `paginas/guia-estilo.html`: paleta con hexadecimal, RGB, HSL, uso y contraste WCAG, jerarquía tipográfica, espaciado y puntos de ruptura, botones, avisos, iconos, tono de los textos y accesibilidad. Las muestras de color se generan con `@each` en `scss/_guia.scss` a partir de las variables reales.
 
 ## PHP (DWES)
 

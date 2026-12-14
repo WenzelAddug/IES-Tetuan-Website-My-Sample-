@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía de estilo de la web: colores, tipografía, espaciado, botones e iconos.">
+    <meta name="author" content="Wenzel Addug">
+    <title>Guía de estilo | IES Tetuán de las Victorias</title>
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="barra-contacto">
+        <div class="contenedor">
+            <span><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+34913147650">91 314 76 50</a></span>
+            <span><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ies.tetuan.madrid@educa.madrid.org">ies.tetuan.madrid@educa.madrid.org</a></span>
+            <span class="barra-contacto__horario"><i class="fa-solid fa-clock" aria-hidden="true"></i>Secretaría: lunes a viernes, de 10:00 a 13:00</span>
+        </div>
+    </div>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <a class="marca" href="../index.html">
+                <img class="marca__logo" src="../img/logo-ies-tetuan.png" alt="Logotipo del IES Tetuán de las Victorias" width="99" height="54">
+                <span class="marca__texto">
+                    <span class="marca__tipo">Instituto de Educación Secundaria</span>
+                    <span class="marca__nombre">IES Tetuán de las Victorias</span>
+                </span>
+            </a>
+            <p class="cabecera__lema">Formación Profesional pública en Madrid desde 1933</p>
+        </div>
+    </header>
+
+    <nav class="menu" aria-label="Menú principal">
+        <div class="contenedor">
+            <button class="menu__boton" id="boton-menu" type="button" aria-expanded="false" aria-controls="lista-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i> Menú
+            </button>
+            <ul class="menu__lista" id="lista-menu">
+                <li class="menu__item"><a class="menu__enlace" href="../index.html">Inicio</a></li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-1">Sobre nosotros <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-1">
+                        <li><a class="submenu__enlace" href="centro.html">El centro en resumen</a></li>
+                        <li><a class="submenu__enlace" href="historia.html">Historia</a></li>
+                        <li><a class="submenu__enlace" href="valores.html">Valores Tetuán</a></li>
+                        <li><a class="submenu__enlace" href="informacion-contacto.html">Información de contacto</a></li>
+                        <li><a class="submenu__enlace" href="localizacion.html">Localización</a></li>
+                        <li><a class="submenu__enlace" href="premios.html">Premios</a></li>
+                        <li><a class="submenu__enlace" href="certificaciones.html">Certificaciones</a></li>
+                        <li><a class="submenu__enlace" href="videos-fotos.html">Vídeos y fotos</a></li>
+                        <li><a class="submenu__enlace" href="documentos.html">Documentos institucionales</a></li>
+                        <li><a class="submenu__enlace" href="https://new.iestetuan.es/wp-content/uploads/2026/05/DECALOGO-PROTECCION-DE-DATOS-AMBITO-EDUCATIVO-v1.1.pdf" target="_blank" rel="noopener">Decálogo de buenas prácticas (PDF) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="solo-lector"> (se abre en otra pestaña)</span></a></li>
+                    </ul>
+                </li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-2">Organización <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu submenu--ancho" id="submenu-2">
+                        <li><a class="submenu__enlace" href="direccion.html">Dirección</a></li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Jefatura de Estudios</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="https://new.iestetuan.es/aula-virtual-jefatura/" target="_blank" rel="noopener">Aula Virtual Jefatura <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="solo-lector"> (se abre en otra pestaña)</span></a></li>
+                                <li><a class="submenu__enlace" href="horario-escolar.html">Horario escolar</a></li>
+                                <li><a class="submenu__enlace" href="aulas-grupos.html">Aulas, grupos y horarios</a></li>
+                                <li><a class="submenu__enlace" href="calendario-examenes.html">Calendario de exámenes</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Departamentos didácticos</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="fol.html">Formación y Orientación Laboral</a></li>
+                                <li><a class="submenu__enlace" href="idiomas.html">Idiomas</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Departamentos de familia profesional</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="administracion-gestion.html">Administración y Gestión</a></li>
+                                <li><a class="submenu__enlace" href="informatica-comunicaciones.html">Informática y Comunicaciones</a></li>
+                                <li><a class="submenu__enlace" href="hosteleria-turismo.html">Hostelería y Turismo</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu__grupo">
+                            <span class="submenu__titulo">Otros departamentos</span>
+                            <ul>
+                                <li><a class="submenu__enlace" href="orientacion.html">Orientación</a></li>
+                                <li><a class="submenu__enlace" href="novedades.html">Novedades</a></li>
+                                <li><a class="submenu__enlace" href="aula-emprendimiento.html">Aula Emprendimiento</a></li>
+                                <li><a class="submenu__enlace" href="bolsa-empleo.html">Bolsa de Empleo</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu__item"><a class="menu__enlace" href="ensenanzas.html">Enseñanzas</a></li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-3">Secretaría <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-3">
+                        <li><a class="submenu__enlace" href="tramites.html">Trámites y documentación</a></li>
+                        <li><a class="submenu__enlace" href="admision.html">Admisión de alumnos</a></li>
+                        <li><a class="submenu__enlace" href="matriculacion.html">Matriculación</a></li>
+                        <li><a class="submenu__enlace" href="titulos.html">Tramitación de títulos</a></li>
+                        <li><a class="submenu__enlace" href="convalidaciones.html">Convalidaciones</a></li>
+                        <li><a class="submenu__enlace" href="secretaria.html">Calcula tu certificado</a></li>
+                    </ul>
+                </li>
+                <li class="menu__item menu__item--desplegable">
+                    <button class="menu__enlace menu__desplegar" type="button" aria-expanded="false" aria-controls="submenu-4">Proyectos <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                    <ul class="submenu" id="submenu-4">
+                        <li><a class="submenu__enlace" href="sostenibilidad.html">Sostenibilidad ISO 14001</a></li>
+                        <li><a class="submenu__enlace" href="espacio-escucha.html">Proyecto Espacio Escucha</a></li>
+                        <li><a class="submenu__enlace" href="tetuanteca.html">TetuánTeca</a></li>
+                        <li><a class="submenu__enlace" href="aws-academy.html">AWS Academy</a></li>
+                    </ul>
+                </li>
+                <li class="menu__item"><a class="menu__enlace" href="erasmus.html">Erasmus+</a></li>
+                <li class="menu__item"><a class="menu__enlace" href="noticias.html">Noticias</a></li>
+                <li class="menu__item"><a class="menu__enlace" href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="contenido">
+
+        <div class="cabecera-pagina">
+            <div class="contenedor">
+                <nav class="migas" aria-label="Estás en">
+                    <ol>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li aria-current="page">Guía de estilo</li>
+                    </ol>
+                </nav>
+                <h1>Guía de estilo</h1>
+                <p>Las reglas visuales de esta web: colores, tipografía, espaciado, botones, iconos y textos.</p>
+            </div>
+        </div>
+
+        <section class="seccion">
+            <div class="contenedor">
+                <article class="texto">
+                    <h2 id="introduccion">Para qué sirve</h2>
+                    <p>Una guía de estilo reúne las normas que hay que seguir al diseñar y programar cada parte de la web. Así todas las páginas se ven y funcionan igual, aunque las haga otra persona o se cambien más adelante. Esta guía es la de mi versión de la web del IES Tetuán de las Victorias y sale directamente de las variables de mi framework Sass (<code>scss/_variables.scss</code>), así que lo que se ve aquí es lo que usa la web.</p>
+                    <p>No es el manual de marca del instituto: el logotipo y los colores vienen de la web oficial, y esta guía explica cómo los aplico en la web.</p>
+
+                    <h2 id="colores">Paleta de colores</h2>
+                    <p>Los colores se escriben en HSL en el Sass. Para cada uno pongo el código hexadecimal, RGB y HSL, para qué se usa y su contraste. Según las pautas WCAG, el texto normal necesita al menos <strong>4,5:1</strong> (nivel AA).</p>
+                    <h3>Principales</h3>
+                    <p>Los colores del logotipo del instituto.</p>
+                    <ul class="muestras">
+                        <li class="muestra muestra--azul">
+                            <div class="muestra__color">azul</div>
+                            <div class="muestra__datos">
+                                <p><code>$azul</code></p>
+                                <p><code>#22284F</code> · <code>rgb(34, 40, 79)</code></p>
+                                <p><code>hsl(232, 40%, 22%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">14.1:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">1.1:1 no AA</span></p>
+                                <p>Color principal (logotipo). Cabecera, menú, botones principales y títulos de tarjetas.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--azul-medio">
+                            <div class="muestra__color">azul-medio</div>
+                            <div class="muestra__datos">
+                                <p><code>$azul-medio</code></p>
+                                <p><code>#3355A3</code> · <code>rgb(51, 85, 163)</code></p>
+                                <p><code>hsl(222, 52%, 42%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">7.1:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">2.3:1 no AA</span></p>
+                                <p>Secundario. Enlaces, foco del teclado y familia de Administración.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--celeste">
+                            <div class="muestra__color">celeste</div>
+                            <div class="muestra__datos">
+                                <p><code>$celeste</code></p>
+                                <p><code>#9DB6F1</code> · <code>rgb(157, 182, 241)</code></p>
+                                <p><code>hsl(222, 75%, 78%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--no">2.0:1 no AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--si">7.9:1 AA</span></p>
+                                <p>Acento. Detalles, subrayados al pasar el ratón y bordes de la cabecera.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <h3>Neutros</h3>
+                    <p>Para textos, fondos y bordes.</p>
+                    <ul class="muestras">
+                        <li class="muestra muestra--tinta">
+                            <div class="muestra__color">tinta</div>
+                            <div class="muestra__datos">
+                                <p><code>$tinta</code></p>
+                                <p><code>#1D2035</code> · <code>rgb(29, 32, 53)</code></p>
+                                <p><code>hsl(232, 30%, 16%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">16.0:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">1.0:1 no AA</span></p>
+                                <p>Color del texto y del pie de página.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--gris">
+                            <div class="muestra__color">gris</div>
+                            <div class="muestra__datos">
+                                <p><code>$gris</code></p>
+                                <p><code>#5E6378</code> · <code>rgb(94, 99, 120)</code></p>
+                                <p><code>hsl(228, 12%, 42%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">5.9:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">2.7:1 no AA</span></p>
+                                <p>Textos secundarios (fechas, fuentes) y bordes.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--nude">
+                            <div class="muestra__color">nude</div>
+                            <div class="muestra__datos">
+                                <p><code>$nude</code></p>
+                                <p><code>#E6D5C7</code> · <code>rgb(230, 213, 199)</code></p>
+                                <p><code>hsl(28, 38%, 84%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--no">1.4:1 no AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--si">11.2:1 AA</span></p>
+                                <p>Fondos de bloques y etiquetas.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--beige">
+                            <div class="muestra__color">beige</div>
+                            <div class="muestra__datos">
+                                <p><code>$beige</code></p>
+                                <p><code>#F8F3ED</code> · <code>rgb(248, 243, 237)</code></p>
+                                <p><code>hsl(36, 42%, 95%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--no">1.1:1 no AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--si">14.5:1 AA</span></p>
+                                <p>Fondo general de la web.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--blanco">
+                            <div class="muestra__color">blanco</div>
+                            <div class="muestra__datos">
+                                <p><code>$blanco</code></p>
+                                <p><code>#FFFFFF</code> · <code>rgb(255, 255, 255)</code></p>
+                                <p><code>hsl(0, 0%, 100%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--no">1.0:1 no AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--si">16.0:1 AA</span></p>
+                                <p>Fondo de tarjetas, tablas y formularios.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <h3>Funcionales</h3>
+                    <p>Para los estados: éxito, información, advertencia y error.</p>
+                    <ul class="muestras">
+                        <li class="muestra muestra--exito">
+                            <div class="muestra__color">exito</div>
+                            <div class="muestra__datos">
+                                <p><code>$colores-aviso: exito</code></p>
+                                <p><code>#257E4A</code> · <code>rgb(37, 126, 74)</code></p>
+                                <p><code>hsl(145, 55%, 32%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">5.0:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">3.2:1 no AA</span></p>
+                                <p>Mensajes de éxito (formulario enviado).</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--info">
+                            <div class="muestra__color">info</div>
+                            <div class="muestra__datos">
+                                <p><code>$colores-aviso: info</code></p>
+                                <p><code>#1F72AD</code> · <code>rgb(31, 114, 173)</code></p>
+                                <p><code>hsl(205, 70%, 40%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">5.2:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">3.1:1 no AA</span></p>
+                                <p>Avisos informativos.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--atencion">
+                            <div class="muestra__color">atencion</div>
+                            <div class="muestra__datos">
+                                <p><code>$colores-aviso: atencion</code></p>
+                                <p><code>#D88E0E</code> · <code>rgb(216, 142, 14)</code></p>
+                                <p><code>hsl(38, 88%, 45%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--no">2.7:1 no AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--si">5.9:1 AA</span></p>
+                                <p>Advertencias.</p>
+                            </div>
+                        </li>
+                        <li class="muestra muestra--error">
+                            <div class="muestra__color">error</div>
+                            <div class="muestra__datos">
+                                <p><code>$colores-aviso: error</code></p>
+                                <p><code>#BD2835</code> · <code>rgb(189, 40, 53)</code></p>
+                                <p><code>hsl(355, 65%, 45%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">6.0:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">2.7:1 no AA</span></p>
+                                <p>Errores de los formularios.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <h3>Familias</h3>
+                    <p>Cada familia profesional tiene su color en las tarjetas.</p>
+                    <ul class="muestras">
+                        <li class="muestra muestra--turismo">
+                            <div class="muestra__color">turismo</div>
+                            <div class="muestra__datos">
+                                <p><code>$familias: turismo</code></p>
+                                <p><code>#966340</code> · <code>rgb(150, 99, 64)</code></p>
+                                <p><code>hsl(24, 40%, 42%)</code></p>
+                                <p>Sobre blanco: <span class="contraste contraste--si">5.1:1 AA</span></p>
+                                <p>Con texto tinta: <span class="contraste contraste--no">3.2:1 no AA</span></p>
+                                <p>Familia de Hostelería y Turismo (Informática usa el azul y Administración el azul medio).</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <h2 id="tipografia">Tipografía</h2>
+                    <p>Uso dos familias de Google Fonts: una con serifa para los títulos y una sin serifa, muy legible, para el texto.</p>
+                    <div class="tabla-envoltura">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Uso</th>
+                                    <th scope="col">Familia</th>
+                                    <th scope="col">Pesos</th>
+                                    <th scope="col">Alternativas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Títulos</td><td>Merriweather</td><td>700 y 900</td><td>Georgia, serif</td></tr>
+                                <tr><td>Texto, menús y botones</td><td>Source Sans 3</td><td>400, 600 y 700</td><td>Segoe UI, Arial, sans-serif</td></tr>
+                                <tr><td>Código</td><td>monospace del sistema</td><td>400</td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>Jerarquía</h3>
+                    <p>Los tamaños salen del mapa <code>$escala-titulos</code>. En el móvil se ven al 80 % y desde 768 px a su tamaño completo.</p>
+                    <div class="tabla-envoltura">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Elemento</th>
+                                    <th scope="col">Tamaño</th>
+                                    <th scope="col">Peso / altura de línea</th>
+                                    <th scope="col">Ejemplo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>H1 (título de página)</td><td>2.6rem (móvil 2.08rem)</td><td>700 / 1.2</td><td><p class="guia-ejemplo h-ejemplo-1">Instituto</p></td></tr>
+                                <tr><td>H2 (sección)</td><td>1.9rem (móvil 1.52rem)</td><td>700 / 1.2</td><td><p class="guia-ejemplo h-ejemplo-2">Enseñanzas</p></td></tr>
+                                <tr><td>H3 (subsección)</td><td>1.35rem (móvil 1.08rem)</td><td>700 / 1.2</td><td><p class="guia-ejemplo h-ejemplo-3">Grado Superior</p></td></tr>
+                                <tr><td>H4</td><td>1.1rem (móvil 0.88rem)</td><td>700 / 1.2</td><td><p class="guia-ejemplo h-ejemplo-4">Módulos</p></td></tr>
+                                <tr><td>Párrafo</td><td>1.0625rem (17 px)</td><td>400 / 1.6, máximo 72 caracteres por línea</td><td><p class="guia-ejemplo">Texto normal de la web.</p></td></tr>
+                                <tr><td>Texto pequeño</td><td>0.9rem</td><td>400 / 1.6</td><td><p class="guia-ejemplo"><small>Fuentes y notas</small></p></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="espaciado">Espaciado, rejilla y puntos de ruptura</h2>
+                    <ul>
+                        <li><strong>Unidad de espacio:</strong> 0.5rem. Todos los márgenes se calculan con la función <code>wa-espacio()</code> (por ejemplo, <code>wa-espacio(3)</code> = 1.5rem).</li>
+                        <li><strong>Contenedor:</strong> 1180 px de ancho máximo, centrado.</li>
+                        <li><strong>Rejilla:</strong> 12 columnas con 1.5rem de separación (clases <code>.col-t-6</code>, <code>.col-e-4</code>...).</li>
+                        <li><strong>Esquinas:</strong> 6 px de radio en botones, tarjetas y formularios.</li>
+                    </ul>
+                    <p>Diseño pensado primero para móvil (<em>mobile first</em>), con tres puntos de ruptura:</p>
+                    <div class="guia-rupturas" aria-hidden="true">
+                        <span>0 px · móvil</span><span>480 px · móvil grande</span><span>768 px · tablet</span><span>1024 px · escritorio</span>
+                    </div>
+
+                    <h2 id="botones">Botones</h2>
+                    <p>Todos heredan el placeholder <code>%boton</code> con <code>@extend</code>. El azul es la acción principal; el de borde, la secundaria. Al pasar el ratón suben 2 px.</p>
+                    <div class="guia-botones">
+                        <a class="boton--azul" href="#botones">Principal (.boton--azul)</a>
+                        <a class="boton--celeste" href="#botones">Acento (.boton--celeste)</a>
+                        <a class="boton--tinta" href="#botones">Oscuro (.boton--tinta)</a>
+                        <a class="boton--borde" href="#botones">Secundario (.boton--borde)</a>
+                    </div>
+
+                    <h2 id="avisos">Avisos</h2>
+                    <div class="aviso aviso--exito"><p><strong>Éxito:</strong> el mensaje se ha enviado correctamente.</p></div>
+                    <div class="aviso aviso--info"><p><strong>Información:</strong> la secretaría atiende de lunes a viernes de 10:00 a 13:00.</p></div>
+                    <div class="aviso aviso--atencion"><p><strong>Atención:</strong> el plazo de matrícula termina pronto.</p></div>
+                    <div class="aviso aviso--error"><p><strong>Error:</strong> el correo electrónico no es válido.</p></div>
+
+                    <h2 id="iconos">Iconos</h2>
+                    <p>Uso Font Awesome 6 (versión gratuita, guardada en <code>vendors/</code>). Los iconos acompañan al texto y nunca lo sustituyen, por eso llevan <code>aria-hidden="true"</code>. Si un enlace solo tiene icono (redes sociales) lleva <code>aria-label</code>.</p>
+                    <p class="guia-botones" aria-hidden="true">
+                        <i class="fa-solid fa-phone fa-lg"></i> <i class="fa-solid fa-envelope fa-lg"></i> <i class="fa-solid fa-location-dot fa-lg"></i> <i class="fa-solid fa-graduation-cap fa-lg"></i> <i class="fa-solid fa-laptop-code fa-lg"></i> <i class="fa-solid fa-file-pdf fa-lg"></i>
+                    </p>
+
+                    <h2 id="textos">Textos y tono</h2>
+                    <ul>
+                        <li>Tono formal pero cercano, pensado para alumnado y familias.</li>
+                        <li>Frases cortas, títulos que dicen lo que hay en la sección y listas cuando hay pasos o requisitos.</li>
+                        <li>Los datos (horarios, plazos, teléfonos) se copian de la web oficial y se enlaza la fuente.</li>
+                        <li>Las fechas se escriben en formato largo (11 de diciembre de 2026) y las horas en formato 24 h.</li>
+                    </ul>
+
+                    <h2 id="accesibilidad">Accesibilidad</h2>
+                    <ul>
+                        <li>Contraste mínimo AA en los textos (ver la paleta).</li>
+                        <li>Enlace «Saltar al contenido» al principio de cada página y foco visible al navegar con el teclado.</li>
+                        <li>Todas las imágenes con texto alternativo; las decorativas con <code>alt=""</code>.</li>
+                        <li>Menú desplegable que funciona con ratón, teclado y en el móvil.</li>
+                    </ul>
+
+                    <h2 id="vue">La guía en el buscador de Vue</h2>
+                    <p>El <a href="../vue/index.html">buscador de ciclos hecho con Vue 3</a> usa estos mismos colores y fuentes como variables CSS (<code>--azul</code>, <code>--celeste</code>...), así que aunque sea otra aplicación se ve igual que el resto de la web.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <div class="fila">
+                <div class="col-t-6 col-e-4">
+                    <h2>IES Tetuán de las Victorias</h2>
+                    <address>
+                        C/ Vía Límite, 14<br>
+                        28029 Madrid<br>
+                        Tel. <a href="tel:+34913147650">91 314 76 50</a> / <a href="tel:+34913146706">91 314 67 06</a><br>
+                        <a href="mailto:ies.tetuan.madrid@educa.madrid.org">ies.tetuan.madrid@educa.madrid.org</a>
+                    </address>
+                </div>
+                <div class="col-t-6 col-e-4">
+                    <h2>La web</h2>
+                    <ul>
+                        <li><a href="historia.html">Historia</a></li>
+                        <li><a href="ensenanzas.html">Enseñanzas</a></li>
+                        <li><a href="tramites.html">Trámites y documentación</a></li>
+                        <li><a href="informacion-contacto.html">Información de contacto</a></li>
+                        <li><a href="localizacion.html">Cómo llegar</a></li>
+                        <li><a href="erasmus.html">Erasmus+</a></li>
+                    </ul>
+                </div>
+                <div class="col-t-12 col-e-4">
+                    <h2>Enlaces</h2>
+                    <ul>
+                        <li><a href="https://new.iestetuan.es/">Web oficial del centro</a></li>
+                        <li><a href="https://aulavirtual35.educa.madrid.org/ies.tetuan.madrid/">Aula Virtual</a></li>
+                        <li><a href="https://new.iestetuan.es/podcast/">Podcast: Experiencia Tetuán</a></li>
+                        <li><a href="https://new.iestetuan.es/recorrido-virtual-por-el-tetuan/">Recorrido virtual</a></li>
+                        <li><a href="../docs/index.html">Documentación del framework (SassDoc)</a></li>
+                        <li><a href="guia-estilo.html">Guía de estilo</a></li>
+                        <li><a href="../vue/index.html">Buscador de ciclos (Vue 3)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="redes">
+                <h2 class="solo-lector">Redes sociales</h2>
+                <ul class="redes__lista">
+                    <li><a class="redes__enlace" href="https://es-la.facebook.com/IesTetuanDeLasVictorias" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://x.com/iestetuan" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://www.instagram.com/iestetuan/" target="_blank" rel="noopener" aria-label="Instagram del instituto"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a class="redes__enlace" href="https://www.youtube.com/channel/UCMreRodsUP8gN9JCkvBsjYA" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                </ul>
+                <p class="redes__extra">Informática también está en Instagram: <a href="https://www.instagram.com/tetuinfo" target="_blank" rel="noopener">@tetuinfo</a></p>
+            </div>
+            <div class="pie__legal">
+                <p>Proyecto de clase de 2º DAW hecho por Wenzel Addug. No es la web oficial del IES Tetuán de las Victorias: los datos vienen de <a href="https://new.iestetuan.es/">new.iestetuan.es</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/menu.js"></script>
+</body>
+
+</html>

@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "Web del IES Tetuán de las Victorias hecha con mi propio framework Sass + Gulp (2º DAW)",
   "scripts": {
-    "build": "gulp",
-    "watch": "gulp vigilar"
+    "build": "gulp && npm run vue",
+    "watch": "gulp vigilar",
+    "vue": "npm --prefix vue/buscador-ciclos run build"
   },
   "author": "Wenzel Addug",
   "license": "ISC",

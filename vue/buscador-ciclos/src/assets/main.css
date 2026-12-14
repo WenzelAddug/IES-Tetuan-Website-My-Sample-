@@ -1,0 +1,47 @@
+/* Estilos globales. Los colores y fuentes son los de la guía de estilo de la web
+   (paginas/guia-estilo.html), puestos como variables CSS para usarlos en los componentes. */
+:root {
+    --azul: hsl(232, 40%, 22%);
+    --azul-medio: hsl(222, 52%, 42%);
+    --celeste: hsl(222, 75%, 78%);
+    --tinta: hsl(232, 30%, 16%);
+    --beige: hsl(36, 42%, 95%);
+    --nude: hsl(28, 38%, 84%);
+    --gris: hsl(228, 12%, 42%);
+    --blanco: hsl(0, 0%, 100%);
+    --turismo: hsl(24, 40%, 42%);
+    --fuente-titulos: "Merriweather", Georgia, serif;
+    --fuente-texto: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    --radio: 6px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--beige);
+    color: var(--tinta);
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    line-height: 1.25;
+}
+
+a {
+    color: var(--azul-medio);
+}
+
+:focus-visible {
+    outline: 3px solid var(--celeste);
+    outline-offset: 2px;
+}

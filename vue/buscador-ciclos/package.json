@@ -1,0 +1,25 @@
+{
+  "name": "buscador-ciclos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Buscador de ciclos del IES Tetuán hecho con Vue 3 y TypeScript (Ampliación de DWEC)",
+  "author": "Wenzel Addug",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tipos": "tsc",
+    "informe": "tsx src/datos/informe.ts"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

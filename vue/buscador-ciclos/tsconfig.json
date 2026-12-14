@@ -1,0 +1,16 @@
+{
+  // El "candado" de TypeScript de los apuntes: modo estricto.
+  // Solo comprueba los .ts de src/datos (npm run tipos); Vite se encarga de convertirlos al compilar la web.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmitOnError": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src/datos/**/*.ts"]
+}
